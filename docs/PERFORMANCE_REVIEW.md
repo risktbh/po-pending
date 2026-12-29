@@ -1,0 +1,2 @@
+# Reviews
+The save lock encloses due work, mission credits, daily evaluation, weekly then monthly evaluation, payroll and one promotion decision. Store policy, sources, score, previous score, ranking and eligibility with a unique period and closing day. Quarterly and annual summaries add no extra salary. Database triggers reject updates. Two consecutive poor weeks can trigger a warning. Two compliant completions and mentor review allow recovery.

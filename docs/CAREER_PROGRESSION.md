@@ -1,0 +1,2 @@
+# Career calendar
+New games start as Junior at level 3 or Intern at level 1. Existing saves use legacy mode and keep previous finances and orders. No retrospective pay. Quick covers five workdays, Standard 120, Legacy 30. Endless has no forced ending. A week is five weekdays, month 20, quarter 60 and year 240. Non-legacy games add a catalog request daily from day two and another every fourth day. Every new 20-day period adds Rp150 million to the cumulative corporate allocation.

@@ -1,0 +1,249 @@
+dialog:has(.people) {
+  width: min(930px, 96vw);
+  max-width: 96vw;
+}
+dialog:has(.people) > section {
+  overflow: auto;
+  max-height: 82dvh;
+}
+.people {
+  min-width: 0;
+  color: #302844;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.peopleLayout {
+  display: grid;
+  grid-template-columns: 176px 1fr;
+  gap: 12px;
+  margin-top: 8px;
+}
+.people nav,
+.peopleBody {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  max-height: 66dvh;
+  overflow: auto;
+  padding: 4px 6px;
+}
+.people nav button {
+  text-align: left;
+  justify-content: flex-start;
+  flex: none;
+}
+.people nav svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.peopleBody > * {
+  flex: none;
+}
+.peopleBody h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.people small,
+.careerScore small {
+  display: block;
+  font:
+    500 12px/1.5 "IBM Plex Sans",
+    sans-serif;
+}
+.people pre {
+  white-space: pre-wrap;
+  background: #fff;
+  padding: 10px;
+  border: 2px dashed #817482;
+}
+.peopleGrid,
+.checkList,
+.skillRows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+}
+.checkList {
+  background: #dbf4e7;
+  padding: 10px;
+  border: 2px solid #2d3a44;
+}
+.peopleTile,
+.peopleLine,
+.employeeID,
+.walletCard,
+.careerScore,
+.certificate,
+.promoted {
+  padding: 10px;
+  border: 2px solid #342b49;
+  box-shadow: 2px 2px #342b49;
+  background: #fff8e1;
+  overflow-wrap: anywhere;
+}
+.peopleTile,
+.skillRows button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+  justify-content: space-between;
+  min-width: 0;
+}
+.peopleTile button {
+  white-space: normal;
+  flex-wrap: wrap;
+}
+.peopleTile progress,
+.employeeID progress {
+  width: 100%;
+}
+.peopleLine {
+  border-width: 0 0 2px;
+  box-shadow: none;
+}
+.pixelDesk {
+  display: flex;
+  gap: 7px;
+  align-items: end;
+  justify-content: center;
+  min-height: 84px;
+  flex-wrap: wrap;
+  background: linear-gradient(#a0d6da, #e4f1ce);
+  border-bottom: 10px ridge #bc7650;
+  margin-bottom: 8px;
+}
+.employeeID,
+.certificate {
+  text-align: center;
+  background: #fff2cc;
+}
+.walletCard {
+  background: #225869;
+  color: #fff6c8;
+}
+.walletCard h2 {
+  color: #ffdb73;
+  font-size: 28px;
+}
+.careerScore summary {
+  cursor: pointer;
+  padding: 5px;
+  border-top: 1px dashed #a39caf;
+}
+.careerScore progress {
+  float: right;
+  width: 36%;
+}
+.gradeStamp {
+  font: 700 32px "Pixelify Sans";
+  color: #a23d37;
+  border: 4px double;
+  padding: 4px 12px;
+  transform: rotate(-6deg);
+}
+.promoted {
+  background: #ffdc80;
+}
+.skillRows {
+  grid-template-columns: repeat(5, minmax(112px, 1fr));
+  overflow: auto;
+  padding: 4px;
+}
+.skillRows button {
+  position: relative;
+  align-items: center;
+  font-size: 12px;
+}
+.skillRows button:not(:nth-child(5n))::after {
+  content: "";
+  position: absolute;
+  right: -12px;
+  background: #3a3550;
+  width: 10px;
+  height: 3px;
+  top: 50%;
+}
+.skillRows .locked {
+  background: #e3dfdc;
+  opacity: 0.85;
+}
+.people input[type="number"] {
+  width: 110px;
+}
+.confirmCareer {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.hud .careerKey {
+  font-size: 13px;
+  padding: 2px 7px;
+}
+.desktop[data-theme="4"] .bar {
+  background: #c4efd1;
+}
+.desktop[data-theme="6"] .bar {
+  background: #f0d49b;
+}
+.desktop[data-theme="11"] .bar {
+  background: #ffc5b1;
+}
+.desktop[data-wall="5"] .wall {
+  filter: hue-rotate(110deg);
+}
+.desktop[data-wall="12"] .wall {
+  filter: saturate(0.5) brightness(1.14);
+}
+.desktop[data-wall="13"] .wall {
+  filter: hue-rotate(200deg);
+}
+.desktop[data-cursor="14"] {
+  cursor: crosshair;
+}
+.desktop[data-cursor="15"] {
+  cursor: cell;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .people:not(.still) :is(.gradeStamp, .promoted, .skillRows .green) {
+    animation: badgePop 0.26s steps(4);
+  }
+}
+@keyframes badgePop {
+  from {
+    opacity: 0.2;
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 680px) {
+  .peopleLayout {
+    display: block;
+  }
+  .people nav {
+    flex-direction: row;
+    overflow: auto;
+  }
+  .peopleBody {
+    max-height: 55dvh;
+  }
+  .peopleGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .peopleTile {
+    padding: 6px;
+  }
+  .hud .careerKey {
+    font-size: 10px;
+    padding: 2px;
+  }
+  .hud .careerKey progress {
+    display: none;
+  }
+  .people select {
+    max-width: 100%;
+  }
+}

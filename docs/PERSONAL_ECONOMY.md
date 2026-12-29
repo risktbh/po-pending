@@ -1,0 +1,2 @@
+# Personal economy
+Start with Rp1,000,000. Accrue one twentieth of current salary per closed day, settle every 20 days or day five in Quick. Bonus percentages S/A/B/C/D/E are 30/20/10/5/0/0, configurable via BONUS_<grade>. Require at least two receipts, integrity 80 and no active warning or period breach. Optional MONTHLY_EXPENSES defaults to 1600000 and is capped by personal funds. Shop purchases debit personal_transactions only. Payslips are simulation files.

@@ -1,0 +1,4 @@
+# Game runtime
+The first successful Phase 7 laptop run at 1440×900 on the rooftop reported 144.39 requestAnimationFrame callbacks/s and 72 Phaser updates/s over the short sample. The prior 1280×720 result was 72 updates/s. These are different viewports. There is no demonstrated throughput improvement. The Low recommendation appears in options when the last measured scene rate falls below 30. The user retains control. No reward or movement rule depends on the recommendation.
+
+The renderer keeps one active floor, checks camera visibility, reuses sheets and sleeps at the desk. See [stability data](../testing/STABILITY_REPORT.md). The 64-sheet budget represents 6 MiB of raw actor pixels, excluding WebGL and other resources. No GPU memory, draw-call, physical phone or long-term frame percentile claim is made. Detailed background and low-quality testing remains pending.

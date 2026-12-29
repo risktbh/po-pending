@@ -1,0 +1,212 @@
+:focus-visible {
+  outline: 3px solid #006eaa;
+  outline-offset: 3px;
+}
+.folio {
+  height: 100dvh;
+  overflow: auto;
+  background: #fff8df;
+  color: #253f39;
+  font-size: 16px;
+}
+.folio :is(section, header, footer) {
+  padding: clamp(32px, 5vw, 84px) max(6vw, calc((100vw - 1380px) / 2));
+  border-bottom: 3px solid #273139;
+}
+.folio header,
+.folio footer,
+.folio figcaption {
+  background: #254c45;
+  color: #fff6d7;
+}
+.folio header,
+.folio header a,
+.folio nav,
+.folio .actions,
+.folio figcaption {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.folio header,
+.folio figcaption {
+  justify-content: space-between;
+  padding-block: 14px;
+}
+.folio a,
+.rescue a,
+.connection a,
+.guide a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.folio header > a,
+.folio h1,
+.folio h3,
+.guide h2,
+.rescue h1 {
+  font: 700 1.6rem/1.1 var(--pixel);
+  text-decoration: none;
+}
+.folio .hero {
+  display: grid;
+  grid-template-columns: 43fr 57fr;
+  align-items: center;
+  gap: 4vw;
+  background: linear-gradient(135deg, #fcf5d6, #c5ddbb);
+}
+.folio h1 {
+  font-size: clamp(42px, 6vw, 102px);
+  letter-spacing: -0.055em;
+  margin: 0.15em 0;
+  text-shadow: 3px 4px #ffc960;
+  color: #33283d;
+}
+.folio h2 {
+  font: 600 clamp(21px, 2vw, 32px)/1.22 "IBM Plex Sans";
+  margin: 12px 0 24px;
+}
+.folio small,
+.folio figcaption,
+.guide small {
+  font: 700 13px monospace;
+  letter-spacing: 0.06em;
+}
+.folio p,
+.folio li {
+  max-width: 72ch;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.folio ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.folio figure,
+.gallery img,
+.folio .actions a:not(:last-child),
+.guide,
+.rescue {
+  border: 3px solid #33283d;
+  box-shadow: 5px 6px #33283d;
+  background: #fff8df;
+}
+.folio figure {
+  transform: rotate(1deg);
+}
+.folio figcaption {
+  padding: 10px 14px;
+}
+.folio figcaption span {
+  animation: blink 3s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    color: #ffce60;
+  }
+}
+.folio .actions {
+  margin-top: 26px;
+}
+.folio .actions a:not(:last-child) {
+  padding: 12px 18px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.folio .actions a:first-child {
+  background: #ffce60;
+}
+.folio .actions a:hover {
+  transform: translateY(-2px);
+}
+.folio img {
+  image-rendering: pixelated;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: top;
+}
+.gallery h3 {
+  margin-top: 22px;
+}
+#how-to-play {
+  background: #d3e4c6;
+}
+.guide,
+.rescue,
+.connection {
+  position: fixed;
+  z-index: 2147483646;
+  bottom: 5vh;
+  right: 3vw;
+  width: min(410px, 94vw);
+  padding: 18px;
+  max-height: 82dvh;
+  overflow: auto;
+}
+.guide {
+  display: grid;
+  gap: 10px;
+  font-size: 16px;
+}
+.guide h2 {
+  color: #28574f;
+}
+.guide nav {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.guide button {
+  min-height: 42px;
+}
+.connection {
+  bottom: auto;
+  top: 6px;
+  background: #ffce60;
+  color: #33283d;
+}
+.rescue {
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: auto;
+}
+@media (max-width: 850px) {
+  .folio .hero,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .folio figure {
+    margin-top: 20px;
+    transform: none;
+  }
+  .folio header > a {
+    font-size: 18px;
+  }
+  .folio nav {
+    font-size: 14px;
+  }
+  .guide {
+    bottom: 12px;
+    padding: 12px;
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

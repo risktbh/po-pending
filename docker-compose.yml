@@ -1,0 +1,71 @@
+name: po-pending
+x-server: &server
+  build: ./backend
+  environment:
+    DATABASE_URL: postgres://po:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/po_game?sslmode=disable
+    JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+    LISTEN: 0.0.0.0:8080
+    AI_MODE: "${AI_MODE:-rule_based}"
+    AI_PROVIDER: "${AI_PROVIDER:-openai}"
+    OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+    OPENAI_MODEL: "${OPENAI_MODEL:-}"
+    AI_TIMEOUT_SECONDS: "${AI_TIMEOUT_SECONDS:-8}"
+    AI_MAX_OUTPUT_TOKENS: "${AI_MAX_OUTPUT_TOKENS:-200}"
+    AI_DAILY_REQUEST_LIMIT: "${AI_DAILY_REQUEST_LIMIT:-100}"
+    AI_GLOBAL_DAILY_LIMIT: "${AI_GLOBAL_DAILY_LIMIT:-1000}"
+    AI_SESSION_REQUEST_LIMIT: "${AI_SESSION_REQUEST_LIMIT:-30}"
+    AI_MAX_CONTEXT_MESSAGES: "${AI_MAX_CONTEXT_MESSAGES:-8}"
+    AI_ENABLE_USAGE_LOGGING: "${AI_ENABLE_USAGE_LOGGING:-true}"
+    EVENT_ACTIVE_LIMIT: "${EVENT_ACTIVE_LIMIT:-3}"
+    EVENT_COOLDOWN_DAYS: "${EVENT_COOLDOWN_DAYS:-3}"
+    EVENT_CRITICAL_LIMIT: "${EVENT_CRITICAL_LIMIT:-1}"
+    MARKET_MIN: "${MARKET_MIN:-8500}"
+    MARKET_MAX: "${MARKET_MAX:-12500}"
+    ORIGINS: ${ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: po
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: po_game
+    volumes:
+      - data:/var/lib/postgresql
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "po", "-d", "po_game"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  migrate:
+    <<: *server
+    command: ["./seed"]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    <<: *server
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/ready"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  frontend:
+    build: .
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080/api/v1}
+      VITE_DATA_MODE: ${VITE_DATA_MODE:-api}
+    ports: ["127.0.0.1:5173:5173"]
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  data:
+

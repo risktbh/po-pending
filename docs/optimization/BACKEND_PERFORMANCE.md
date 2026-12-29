@@ -1,0 +1,4 @@
+# Backend profile
+Native Windows amd64, Ryzen 5 5600H, Go 1.27.5. From backend run `go test ./internal/game -bench . -benchmem -cpuprofile=clock.prof` and inspect the profile locally with `go tool pprof -top clock.prof`. The clock resume/advance benchmark measured 36.85 ns/op, 0 B/op, 0 allocations across 29,108,197 iterations. time.Time.Add accounted for 31.43% of flat samples, Clock.Advance 21.90%. This microbenchmark excludes SQL and HTTP.
+
+The server retains a single database pool with 16 open and four idle connections, 30-minute lifetime, request deadline of 12 seconds and bounded HTTP timeouts. Keep transactions around save writes and events. A page that returns fewer than its limit now avoids an extra query when its total can be inferred. See [load results](../testing/LOAD_TEST_REPORT.md). The 25-user tail and transaction time spent waiting on optional AI remain risks. No public profiler was enabled.

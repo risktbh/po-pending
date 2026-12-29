@@ -1,0 +1,2105 @@
+[
+  {
+    "id": "tile",
+    "category": "floor",
+    "textureKeys": [
+      "tile0",
+      "tile1",
+      "tile2",
+      "tile3",
+      "tile4",
+      "tile5",
+      "tile6",
+      "tile7"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      0,
+      0
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "wall",
+    "category": "boundary",
+    "textureKeys": [
+      "wall0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      0,
+      0
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "window",
+    "category": "boundary",
+    "textureKeys": [
+      "window0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      0,
+      0
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "decor",
+    "category": "desk accessory",
+    "textureKeys": [
+      "decor{itemId}"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      0,
+      0
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "ac",
+    "category": "fixture",
+    "textureKeys": [
+      "ac0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "barrier",
+    "category": "fixture",
+    "textureKeys": [
+      "barrier0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "belt",
+    "category": "fixture",
+    "textureKeys": [
+      "belt0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "bench",
+    "category": "fixture",
+    "textureKeys": [
+      "bench0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "bike",
+    "category": "fixture",
+    "textureKeys": [
+      "bike0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "bin",
+    "category": "fixture",
+    "textureKeys": [
+      "bin0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "board",
+    "category": "fixture",
+    "textureKeys": [
+      "board0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "books",
+    "category": "fixture",
+    "textureKeys": [
+      "books0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "box",
+    "category": "fixture",
+    "textureKeys": [
+      "box0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "pallet until delivery"
+  },
+  {
+    "id": "cactus",
+    "category": "fixture",
+    "textureKeys": [
+      "cactus0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "cafe",
+    "category": "fixture",
+    "textureKeys": [
+      "cafe0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "calendar",
+    "category": "fixture",
+    "textureKeys": [
+      "calendar0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "camera",
+    "category": "fixture",
+    "textureKeys": [
+      "camera0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "car",
+    "category": "fixture",
+    "textureKeys": [
+      "car0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "carB",
+    "category": "fixture",
+    "textureKeys": [
+      "carB0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "cash",
+    "category": "fixture",
+    "textureKeys": [
+      "cash0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "chair",
+    "category": "fixture",
+    "textureKeys": [
+      "chair0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "clock",
+    "category": "fixture",
+    "textureKeys": [
+      "clock0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "coffee",
+    "category": "fixture",
+    "textureKeys": [
+      "coffee0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "copier",
+    "category": "fixture",
+    "textureKeys": [
+      "copier0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "counter",
+    "category": "fixture",
+    "textureKeys": [
+      "counter0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "desk",
+    "category": "fixture",
+    "textureKeys": [
+      "desk0",
+      "desk1"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "proximity"
+  },
+  {
+    "id": "deskA",
+    "category": "fixture",
+    "textureKeys": [
+      "deskA0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "deskB",
+    "category": "fixture",
+    "textureKeys": [
+      "deskB0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "deskC",
+    "category": "fixture",
+    "textureKeys": [
+      "deskC0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "deskD",
+    "category": "fixture",
+    "textureKeys": [
+      "deskD0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "dock",
+    "category": "fixture",
+    "textureKeys": [
+      "dock0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "door",
+    "category": "fixture",
+    "textureKeys": [
+      "door0",
+      "door1"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "proximity"
+  },
+  {
+    "id": "executive",
+    "category": "fixture",
+    "textureKeys": [
+      "executive0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "exit",
+    "category": "fixture",
+    "textureKeys": [
+      "exit0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "files",
+    "category": "fixture",
+    "textureKeys": [
+      "files0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "fire",
+    "category": "fixture",
+    "textureKeys": [
+      "fire0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "folders",
+    "category": "fixture",
+    "textureKeys": [
+      "folders0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "fridge",
+    "category": "fixture",
+    "textureKeys": [
+      "fridge0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "glass",
+    "category": "fixture",
+    "textureKeys": [
+      "glass0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "glassV",
+    "category": "fixture",
+    "textureKeys": [
+      "glassV0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "guard",
+    "category": "fixture",
+    "textureKeys": [
+      "guard0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "lamp",
+    "category": "fixture",
+    "textureKeys": [
+      "lamp0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "lift",
+    "category": "fixture",
+    "textureKeys": [
+      "lift0",
+      "lift1"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "proximity"
+  },
+  {
+    "id": "locker",
+    "category": "fixture",
+    "textureKeys": [
+      "locker0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "low",
+    "category": "fixture",
+    "textureKeys": [
+      "low0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "machine",
+    "category": "fixture",
+    "textureKeys": [
+      "machine0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "manager",
+    "category": "fixture",
+    "textureKeys": [
+      "manager0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "oven",
+    "category": "fixture",
+    "textureKeys": [
+      "oven0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "pallet",
+    "category": "fixture",
+    "textureKeys": [
+      "pallet0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "palm",
+    "category": "fixture",
+    "textureKeys": [
+      "palm0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "plant",
+    "category": "fixture",
+    "textureKeys": [
+      "plant0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "pond",
+    "category": "fixture",
+    "textureKeys": [
+      "pond0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "poster",
+    "category": "fixture",
+    "textureKeys": [
+      "poster0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "print",
+    "category": "fixture",
+    "textureKeys": [
+      "print0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "projector",
+    "category": "fixture",
+    "textureKeys": [
+      "projector0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "rack",
+    "category": "fixture",
+    "textureKeys": [
+      "rack0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "rail",
+    "category": "fixture",
+    "textureKeys": [
+      "rail0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "safety",
+    "category": "fixture",
+    "textureKeys": [
+      "safety0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "scan",
+    "category": "fixture",
+    "textureKeys": [
+      "scan0",
+      "scan1"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "pulse"
+  },
+  {
+    "id": "scanner",
+    "category": "fixture",
+    "textureKeys": [
+      "scanner0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "screen",
+    "category": "fixture",
+    "textureKeys": [
+      "screen0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "seat",
+    "category": "fixture",
+    "textureKeys": [
+      "seat0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "server",
+    "category": "fixture",
+    "textureKeys": [
+      "server0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "shelf",
+    "category": "fixture",
+    "textureKeys": [
+      "shelf0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "sign",
+    "category": "fixture",
+    "textureKeys": [
+      "sign0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "sink",
+    "category": "fixture",
+    "textureKeys": [
+      "sink0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "sofa",
+    "category": "fixture",
+    "textureKeys": [
+      "sofa0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "stairs",
+    "category": "fixture",
+    "textureKeys": [
+      "stairs0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "stall",
+    "category": "fixture",
+    "textureKeys": [
+      "stall0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "table",
+    "category": "fixture",
+    "textureKeys": [
+      "table0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "tray",
+    "category": "fixture",
+    "textureKeys": [
+      "tray0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "tree",
+    "category": "fixture",
+    "textureKeys": [
+      "tree0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": null,
+    "animation": "static"
+  },
+  {
+    "id": "warehouse",
+    "category": "fixture",
+    "textureKeys": [
+      "warehouse0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "water",
+    "category": "fixture",
+    "textureKeys": [
+      "water0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "white",
+    "category": "fixture",
+    "textureKeys": [
+      "white0"
+    ],
+    "source": "src/world/art.ts#asset",
+    "frame": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      104
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor of labeled instance",
+    "animation": "static"
+  },
+  {
+    "id": "actor.idle",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.idle.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 240
+    }
+  },
+  {
+    "id": "actor.walk",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.walk.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.run",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.run.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 80
+    }
+  },
+  {
+    "id": "actor.sit",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.sit.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 90
+    }
+  },
+  {
+    "id": "actor.sitting",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.sitting.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.stand",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.stand.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 90
+    }
+  },
+  {
+    "id": "actor.door",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.door.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.typing",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.typing.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.talk",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.talk.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.drink",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.drink.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.eat",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.eat.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.read",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.read.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.think",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.think.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.cheer",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.cheer.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.tired",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.tired.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.carry",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.carry.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  },
+  {
+    "id": "actor.inspect",
+    "category": "character",
+    "textureKeys": [
+      "actor.{id}.{direction}.inspect.{look}"
+    ],
+    "source": "src/world/art.ts#actor",
+    "frame": [
+      48,
+      64
+    ],
+    "anchor": [
+      24,
+      60
+    ],
+    "collision": [
+      1,
+      1
+    ],
+    "interaction": "neighbor for NPCs",
+    "animation": {
+      "frames": 8,
+      "directions": 8,
+      "playerFrameMs": 115
+    }
+  }
+]

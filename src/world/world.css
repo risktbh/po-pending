@@ -1,0 +1,179 @@
+.world,
+.stage,
+.world .veil {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.stage canvas {
+  image-rendering: pixelated;
+  touch-action: none;
+}
+.world header,
+.world nav,
+.world footer,
+.leave {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.world header,
+.world footer,
+.world article {
+  box-shadow: var(--shadow);
+  border: var(--line);
+  background: var(--cream);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: var(--unit);
+}
+.world header {
+  color: var(--ink);
+  height: auto;
+  left: 16px;
+  top: 16px;
+  padding: 0;
+  overflow: hidden;
+  padding-right: 12px;
+  font-weight: bold;
+}
+.world strong {
+  font: 700 1.3em var(--pixel);
+  background: #315957;
+  color: #fff3cd;
+  padding: 10px 14px;
+}
+.world nav {
+  right: 16px;
+  top: 16px;
+}
+.world footer {
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.world .veil {
+  background: #20223069;
+  display: grid;
+  place-items: center;
+}
+.world article {
+  width: min(460px, 94vw);
+  max-height: 83dvh;
+  overflow: auto;
+  padding: 18px;
+}
+.leave {
+  z-index: 100000;
+  top: 6px;
+  right: 38%;
+  font-size: 12px;
+}
+@media (max-width: 720px) {
+  .world nav {
+    top: 65px;
+    left: 12px;
+  }
+  .world header {
+    left: 10px;
+    font-size: 12px;
+  }
+  .world footer {
+    white-space: normal;
+    width: 94%;
+    font-size: 12px;
+  }
+}
+.world aside,
+.minimap {
+  position: fixed;
+  left: 16px;
+  top: 78px;
+  width: 245px;
+  border: var(--line);
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  padding: 12px;
+  border-radius: 6px;
+}
+.world aside p {
+  margin: 5px 0 10px;
+}
+.world .minimap {
+  left: auto;
+  right: 16px;
+  width: auto;
+}
+.world article img {
+  image-rendering: pixelated;
+}
+.world article > * {
+  flex-shrink: 0;
+}
+.parcel {
+  background: #deb387;
+  border: 3px dashed #745731;
+  padding: 16px;
+  font-family: monospace;
+}
+.stick,
+.world .use {
+  display: none;
+}
+.world footer {
+  max-width: 96vw;
+  white-space: normal;
+}
+.world nav button {
+  min-height: 38px;
+}
+@media (pointer: coarse), (max-width: 720px) {
+  .stick,
+  .world .use {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    bottom: 88px;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    font-size: 32px;
+    touch-action: none;
+  }
+  .stick {
+    left: 15px;
+    background: #fff7dbbc;
+    border: var(--line);
+    user-select: none;
+  }
+  .world .use {
+    right: 15px;
+  }
+  .world aside {
+    top: 115px;
+    left: 10px;
+    width: 210px;
+    font-size: 12px;
+    padding: 7px;
+  }
+  .world footer {
+    bottom: 9px;
+    justify-content: space-between;
+    padding: 6px;
+  }
+  .world footer button {
+    min-height: 40px;
+  }
+  .world .minimap {
+    top: 115px;
+    padding: 4px;
+  }
+  .world nav {
+    gap: 5px;
+  }
+  .world article {
+    max-height: 92dvh;
+  }
+}

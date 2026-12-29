@@ -1,0 +1,13 @@
+node_modules
+dist
+localtools
+screens
+backend
+.git
+.env*
+*.log
+docs
+backups
+*.dump
+coverage-v8-*
+test-results

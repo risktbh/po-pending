@@ -1,0 +1,6 @@
+# Defensive review
+The server uses bcrypt, an issuer-checked 10-minute access JWT and a rotated opaque 30-day refresh credential. The browser holds the bearer in memory. Refresh and logout require X-PO-CSRF and an HttpOnly SameSite Strict cookie. Production requires HTTPS origins and the Secure flag. Protected requests check the token family and save owner. Save mutations use version checks and transactional locking. Clients must preserve idempotency keys on retry.
+
+Requests are limited to 256 KiB and 12 seconds. Structured request summaries include a generated identifier, route template, result, duration, version and error category. Do not collect payloads, tokens or full request URLs. The private collector reads JSON logs from stdin using `node scripts/metrics.mjs`. No public admin, metrics or profiling interface is exposed.
+
+The model can select a vetted greeting only. Keep AI_MODE=rule_based. See [AI limits](../AI_CONFIGURATION.md). Production npm audit on the initial clean install reported zero advisories. The container install after adding V8 coverage also reported zero vulnerabilities. Repeat in CI before promotion. This review does not certify third-party packages or operator configuration.

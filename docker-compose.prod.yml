@@ -1,0 +1,57 @@
+name: po-pending-release
+x-db: &database
+  DATABASE_URL: postgres://po:${POSTGRES_PASSWORD:?Supply URL-safe database password}@db:5432/po_game?sslmode=disable
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    volumes: ["release-data:/var/lib/postgresql"]
+    environment:
+      POSTGRES_USER: po
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      POSTGRES_DB: po_game
+    healthcheck:
+      test: ["CMD","pg_isready","-U","po","-d","po_game"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  migrate:
+    build: ./backend
+    environment: *database
+    command: ["./seed"]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    build: ./backend
+    restart: unless-stopped
+    stop_grace_period: 25s
+    environment:
+      <<: *database
+      APP_ENV: production
+      LISTEN: 0.0.0.0:8080
+      AI_MODE: rule_based
+      JWT_SECRET: ${JWT_SECRET:?Supply at least 32 random bytes}
+      ORIGINS: ${ORIGINS:?Supply explicit HTTPS origin}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8080/ready"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    ports: ["127.0.0.1:8088:8080"]
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+volumes:
+  release-data:
+

@@ -1,0 +1,145 @@
+.simTrade,
+.simBox,
+.eventCenter {
+  color: #22233e;
+  line-height: 1.45;
+  min-width: 0;
+}
+.simBox,
+.simWarn,
+.simBubble,
+.simProfile {
+  padding: 9px;
+  border: 2px solid #373451;
+  background: #fff9df;
+  box-shadow: 2px 2px #343154;
+  margin: 3px 3px 7px 0;
+}
+.simBox summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.simBox button {
+  margin: 3px;
+}
+.simTrade {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  padding: 6px;
+  max-height: 100%;
+}
+.simTrade > * {
+  flex: none;
+}
+.simItem {
+  padding: 7px 0;
+  border-bottom: 2px dotted #888298;
+}
+.simProfile {
+  background: #ccede3;
+}
+.simBubble {
+  background: #fff;
+  color: #28233c;
+}
+.simWarn {
+  background: #ffe6a0;
+}
+.simTrade small,
+.simBox small,
+.simProfile small {
+  display: block;
+  color: #524a67;
+}
+.simTrade input,
+.simTrade select {
+  min-width: 65px;
+  max-width: 100%;
+}
+.simTrade input[type="number"] {
+  width: 136px;
+}
+.eventCenter {
+  position: fixed;
+  right: 12px;
+  top: 64px;
+  max-height: calc(100dvh - 128px);
+  width: min(448px, 95vw);
+  display: flex;
+  flex-direction: column;
+  z-index: 9900;
+  border: 3px solid #242039;
+  box-shadow: 5px 5px #272335;
+  background: #f9eed8;
+}
+.simBar {
+  padding: 6px 10px;
+  background: #473e73;
+  color: white;
+}
+.eventCenter .simTrade {
+  padding: 12px;
+}
+.simError {
+  background: #ffa583;
+}
+.simTrend {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+}
+.simTrend i {
+  width: 10px;
+  background: #368577;
+  border: 1px solid #252340;
+}
+.hud .eventKey {
+  font-size: 12px;
+  line-height: 1.2;
+  display: block;
+  white-space: normal;
+}
+@media (max-width: 650px) {
+  .hud .eventKey {
+    padding: 2px;
+    max-width: 66px;
+    font-size: 10px;
+  }
+  .eventCenter {
+    top: 48px;
+  }
+  .simTrade {
+    padding: 3px;
+  }
+}
+.simSteps {
+  display: flex;
+  gap: 4px;
+  margin: 5px 0 10px;
+}
+.simSteps i {
+  flex: 1;
+  height: 7px;
+  border: 1px solid #373451;
+  background: #ded9c9;
+}
+.simSteps .lit {
+  background: #368577;
+}
+.simCritical {
+  border-left: 6px solid #b64d33;
+}
+.simCritical mark {
+  background: #ffc097;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+.eventCenter .simItem {
+  overflow-wrap: anywhere;
+}
+.eventCenter button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}

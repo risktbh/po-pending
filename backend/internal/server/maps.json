@@ -1,0 +1,62 @@
+{
+  "2": {
+    "name": "Procurement",
+    "size": 17,
+    "spawn": [
+      8,
+      9
+    ],
+    "items": "desk 7 8 Meja saya|deskA 4 8|deskB 7 5|deskC 4 5|deskD 10 8|deskA 10 5|deskB 13 8|chair 6 8 Kursi|manager 2 2 Kantor manager|glassV 4 0|glassV 4 1|glassV 4 2|glass 0 4|glass 1 4|glass 2 4|books 0 1|plant 0 3 Siram tanaman|print 0 7 Printer|copier 0 8 Fotokopi|files 0 9 Arsip|files 0 10|board 0 6 Pengumuman|plant 0 11|coffee 15 2 Mesin kopi|water 15 3 Air mineral|fridge 15 1 Kulkas|oven 14 1|sink 13 1|cafe 13 3 Camilan|palm 16 5|lift 8 0 Lift|palm 9 0|plant 6 0|locker 11 0 Loker|table 3 14 Ruang rapat|table 4 14|seat 2 14|seat 5 14|screen 0 14|white 0 13 Target tim|glass 2 12|glass 3 12|glassV 4 12|glassV 6 14|glassV 6 15|glassV 6 16|palm 0 16|sofa 12 13 Istirahat|low 13 14|plant 14 13|shelf 16 12|bin 16 10|plant 3 7|cactus 6 5|books 11 16|plant 15 16|palm 8 15|lamp 1 12|folders 14 8|plant 11 11|lamp 15 7|ac 12 0|clock 1 0|camera 0 0|poster 0 12|calendar 0 5|projector 2 15",
+    "people": "5 4 9 Dimas|0 2 3 Pak Bambang|7 7 6 Rani|14 10 9 Bayu|15 13 9 Indah"
+  },
+  "3": {
+    "name": "Finance · HR · IT",
+    "size": 15,
+    "spawn": [
+      7,
+      2
+    ],
+    "items": "lift 7 0 Lift|palm 6 0|books 0 2|manager 3 3 Finance|files 2 0|files 3 0|deskD 3 6|glassV 6 3|glassV 6 4|glassV 6 5|plant 1 7|glass 9 6|glass 10 6|glass 11 6|deskB 11 3 HR|locker 14 3 Loker|sofa 13 5 Istirahat|board 10 0 Pengumuman|palm 9 1|server 0 10|server 0 11|server 0 12|deskC 4 11 IT|print 2 13 Printer|cactus 5 10|table 8 8 Koordinasi|seat 9 8|seat 7 8|deskA 12 11 General Affairs|shelf 14 11|water 13 13 Air mineral",
+    "people": "1 3 4 Bu Ratna|2 4 12 Budi Santoso|3 11 4 Sinta|32 12 12 Staf GA"
+  },
+  "4": {
+    "name": "Kantin & Direksi",
+    "size": 17,
+    "spawn": [
+      8,
+      2
+    ],
+    "items": "lift 8 0 Lift|palm 6 0|stall 1 3 Kantin|stall 1 5|cash 2 6 Kasir|water 1 7 Air mineral|cafe 4 4|seat 5 4|seat 3 4|cafe 4 9|cafe 7 9|cafe 4 12|cafe 7 12|cafe 10 12|cafe 10 9|cafe 13 12|palm 2 13|sofa 12 7 Lounge|low 13 8|plant 14 7|glass 11 5|glass 12 5|glass 13 5|glassV 10 1|glassV 10 2|glassV 10 3|executive 13 2 Direksi|lamp 15 2|books 16 3|table 7 4 Konferensi|table 8 4|screen 6 2|plant 14 14|tray 2 9",
+    "people": "33 2 5 Kasir kantin|34 13 3 Direktur|35 8 5 Maya"
+  },
+  "G": {
+    "name": "Lobi & Gudang",
+    "size": 16,
+    "spawn": [
+      7,
+      2
+    ],
+    "items": "lift 7 0 Lift|palm 6 0|stairs 9 0|exit 4 14 Parkir|scan 5 8 Absensi|counter 3 6 Resepsionis|plant 1 6|sofa 2 10 Tunggu|low 3 11|palm 0 9|board 0 5 Pengumuman|sign 6 6 Direktori|glass 1 4|glass 2 4|glass 3 4|machine 1 1 Produksi|machine 3 1|bin 0 3|belt 4 2|glassV 8 5|glassV 8 6|glassV 8 7|glassV 8 10|glassV 8 11|glassV 8 12|dock 13 0 Bongkar muat|rack 15 5|rack 15 6|rack 15 7|rack 10 3|rack 11 3|safety 9 5|pallet 13 4|box 11 9 Inspeksi kiriman|warehouse 12 12 Stok gudang|scanner 12 9|pallet 14 11|fire 9 12|files 9 14|plant 2 14",
+    "people": "30 3 7 Resepsionis|31 5 13 Satpam|4 11 8 Agus|6 2 2 Pak Hendra|8 13 12 Logistik"
+  },
+  "R": {
+    "name": "Taman Atap",
+    "size": 13,
+    "spawn": [
+      6,
+      2
+    ],
+    "items": "lift 6 0 Lift|palm 5 0|rail 1 0|rail 2 0|rail 3 0|rail 4 0|rail 7 0|rail 8 0|rail 9 0|rail 10 0|palm 1 2|plant 2 2|bench 3 3 Bangku taman|plant 4 3 Siram tanaman|tree 10 3|tree 9 4|bench 8 4 Istirahat|pond 5 7|pond 6 7|pond 7 7|plant 4 7|palm 8 7|cafe 9 10|seat 10 10|seat 8 10|tree 2 10|tree 3 10|lamp 1 7|lamp 11 7|bench 5 10 Lihat Jakarta",
+    "people": ""
+  },
+  "P": {
+    "name": "Halaman SKN",
+    "size": 13,
+    "spawn": [
+      6,
+      9
+    ],
+    "items": "door 6 1 Masuk gedung|palm 5 1|palm 7 1|guard 9 3 Pos satpam|barrier 10 5|tree 1 1|tree 2 1|tree 11 1|sign 4 3 Direktori|bike 1 5|bike 2 5|bike 3 5|car 2 8|carB 2 10|car 10 9|lamp 4 10|lamp 8 10|plant 11 7|plant 11 11",
+    "people": "36 8 4 Pak Joko"
+  }
+}

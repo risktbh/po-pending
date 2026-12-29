@@ -1,0 +1,366 @@
+[
+  {
+    "Strategy": "casual",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 7021.3,
+    "Level": 20.99,
+    "Points": 21.86,
+    "Orders": 17.295,
+    "Wallet": 5334343.75,
+    "Salary": 7312500,
+    "Bonus": 179343.75,
+    "KPI": 82.79443783068778,
+    "Warnings": 0.295,
+    "Achievements": 8.405,
+    "FirstPromotionDay": 18.735294117647058,
+    "SpecializationDay": 26.86046511627907,
+    "Promoted": 170,
+    "Specialized": 43,
+    "Positions": {
+      "Junior Procurement Staff": 30,
+      "Procurement Staff": 127,
+      "Senior Procurement Staff": 43
+    },
+    "Endings": {
+      "Corporate Survivor": 40,
+      "Langkah Berikutnya": 160
+    },
+    "Grades": {
+      "A": 70,
+      "B": 120,
+      "C": 6,
+      "N/A": 2,
+      "S": 2
+    }
+  },
+  {
+    "Strategy": "efficient",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8480.9,
+    "Level": 22.74,
+    "Points": 23.74,
+    "Orders": 20,
+    "Wallet": 6548750,
+    "Salary": 6717500,
+    "Bonus": 1056250,
+    "KPI": 5.752000000000001,
+    "Warnings": 0.94,
+    "Achievements": 10.57,
+    "FirstPromotionDay": 10.09433962264151,
+    "SpecializationDay": 25,
+    "Promoted": 159,
+    "Specialized": 2,
+    "Positions": {
+      "Junior Procurement Staff": 41,
+      "Procurement Staff": 157,
+      "Senior Procurement Staff": 2
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 3,
+      "N/A": 188,
+      "S": 9
+    }
+  },
+  {
+    "Strategy": "negotiator",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8686.575,
+    "Level": 22.915,
+    "Points": 23.915,
+    "Orders": 20,
+    "Wallet": 6316875,
+    "Salary": 6887500,
+    "Bonus": 884375,
+    "KPI": 30.75497222222222,
+    "Warnings": 0.705,
+    "Achievements": 10.745,
+    "FirstPromotionDay": 10.8,
+    "SpecializationDay": 25,
+    "Promoted": 150,
+    "Specialized": 21,
+    "Positions": {
+      "Junior Procurement Staff": 50,
+      "Procurement Staff": 129,
+      "Senior Procurement Staff": 21
+    },
+    "Endings": {
+      "Corporate Survivor": 1,
+      "Langkah Berikutnya": 185,
+      "The Master Negotiator": 14
+    },
+    "Grades": {
+      "A": 9,
+      "B": 1,
+      "N/A": 136,
+      "S": 54
+    }
+  },
+  {
+    "Strategy": "compliance",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8479.725,
+    "Level": 22.76,
+    "Points": 23.76,
+    "Orders": 20,
+    "Wallet": 7225000,
+    "Salary": 7650000,
+    "Bonus": 1575000,
+    "KPI": 40.55969444444449,
+    "Warnings": 0.57,
+    "Achievements": 10.495,
+    "FirstPromotionDay": 10,
+    "SpecializationDay": 25,
+    "Promoted": 200,
+    "Specialized": 52,
+    "Positions": {
+      "Procurement Staff": 148,
+      "Senior Procurement Staff": 52
+    },
+    "Endings": {
+      "Langkah Berikutnya": 199,
+      "The Master Negotiator": 1
+    },
+    "Grades": {
+      "A": 37,
+      "B": 1,
+      "N/A": 114,
+      "S": 48
+    }
+  },
+  {
+    "Strategy": "aggressive",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8623.125,
+    "Level": 22.92,
+    "Points": 23.92,
+    "Orders": 20,
+    "Wallet": 5001875,
+    "Salary": 5672500,
+    "Bonus": 15625,
+    "KPI": 6.353999999999998,
+    "Warnings": 0.985,
+    "Achievements": 10.115,
+    "FirstPromotionDay": 10,
+    "SpecializationDay": 0,
+    "Promoted": 23,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 177,
+      "Procurement Staff": 23
+    },
+    "Endings": {
+      "Corporate Survivor": 1,
+      "Langkah Berikutnya": 199
+    },
+    "Grades": {
+      "A": 6,
+      "B": 3,
+      "N/A": 186,
+      "S": 5
+    }
+  },
+  {
+    "Strategy": "balanced",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8611.55,
+    "Level": 22.875,
+    "Points": 23.875,
+    "Orders": 20,
+    "Wallet": 7076250,
+    "Salary": 7027500,
+    "Bonus": 1475000,
+    "KPI": 14.044611111111113,
+    "Warnings": 0.855,
+    "Achievements": 10.85,
+    "FirstPromotionDay": 10,
+    "SpecializationDay": 25,
+    "Promoted": 187,
+    "Specialized": 10,
+    "Positions": {
+      "Junior Procurement Staff": 13,
+      "Procurement Staff": 177,
+      "Senior Procurement Staff": 10
+    },
+    "Endings": {
+      "Langkah Berikutnya": 199,
+      "The Master Negotiator": 1
+    },
+    "Grades": {
+      "A": 2,
+      "N/A": 171,
+      "S": 27
+    }
+  },
+  {
+    "Strategy": "savings",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8829.55,
+    "Level": 23.01,
+    "Points": 24.01,
+    "Orders": 20,
+    "Wallet": 6048750,
+    "Salary": 6535000,
+    "Bonus": 687500,
+    "KPI": 19.686166666666665,
+    "Warnings": 0.82,
+    "Achievements": 10.64,
+    "FirstPromotionDay": 10.5859375,
+    "SpecializationDay": 25,
+    "Promoted": 128,
+    "Specialized": 6,
+    "Positions": {
+      "Junior Procurement Staff": 72,
+      "Procurement Staff": 122,
+      "Senior Procurement Staff": 6
+    },
+    "Endings": {
+      "Corporate Survivor": 1,
+      "Langkah Berikutnya": 195,
+      "The Master Negotiator": 4
+    },
+    "Grades": {
+      "A": 4,
+      "B": 1,
+      "N/A": 159,
+      "S": 36
+    }
+  },
+  {
+    "Strategy": "relationships",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8161.05,
+    "Level": 22.26,
+    "Points": 23.26,
+    "Orders": 20,
+    "Wallet": 6169625,
+    "Salary": 7425000,
+    "Bonus": 690250,
+    "KPI": 44.31336111111113,
+    "Warnings": 0.53,
+    "Achievements": 9.97,
+    "FirstPromotionDay": 11.352941176470589,
+    "SpecializationDay": 25,
+    "Promoted": 170,
+    "Specialized": 52,
+    "Positions": {
+      "Junior Procurement Staff": 30,
+      "Procurement Staff": 118,
+      "Senior Procurement Staff": 52
+    },
+    "Endings": {
+      "Corporate Survivor": 4,
+      "Langkah Berikutnya": 196
+    },
+    "Grades": {
+      "A": 75,
+      "B": 11,
+      "N/A": 101,
+      "S": 13
+    }
+  },
+  {
+    "Strategy": "management",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8591.975,
+    "Level": 22.88,
+    "Points": 23.88,
+    "Orders": 20,
+    "Wallet": 7309375,
+    "Salary": 7037500,
+    "Bonus": 1659375,
+    "KPI": 5.767999999999998,
+    "Warnings": 0.94,
+    "Achievements": 10.775,
+    "FirstPromotionDay": 10,
+    "SpecializationDay": 25,
+    "Promoted": 200,
+    "Specialized": 3,
+    "Positions": {
+      "Procurement Staff": 197,
+      "Senior Procurement Staff": 3
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 2,
+      "N/A": 188,
+      "S": 10
+    }
+  },
+  {
+    "Strategy": "specialist",
+    "Mode": "legacy",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 30,
+    "Seed": 42,
+    "XP": 8781.925,
+    "Level": 22.99,
+    "Points": 23.99,
+    "Orders": 20,
+    "Wallet": 7108750,
+    "Salary": 7045000,
+    "Bonus": 1518750,
+    "KPI": 19.97661111111112,
+    "Warnings": 0.795,
+    "Achievements": 10.925,
+    "FirstPromotionDay": 10.161290322580646,
+    "SpecializationDay": 25,
+    "Promoted": 186,
+    "Specialized": 12,
+    "Positions": {
+      "Junior Procurement Staff": 14,
+      "Procurement Staff": 174,
+      "Senior Procurement Staff": 12
+    },
+    "Endings": {
+      "Langkah Berikutnya": 195,
+      "The Master Negotiator": 5
+    },
+    "Grades": {
+      "A": 2,
+      "N/A": 159,
+      "S": 39
+    }
+  }
+]

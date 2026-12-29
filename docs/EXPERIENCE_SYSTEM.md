@@ -1,0 +1,2 @@
+# XP policy v1
+Thresholds sum the rounded polynomial (100 + 35L + 5L²) multiplied by CURVE_QUICK=20%, CURVE_STANDARD=45%, CURVE_ENDLESS=40% or CURVE_LEGACY=28%. Set XP_<lowercase reward> on the Go process to override career.Rewards. Each unique reward and entity is inserted inside the owning save transaction. The previous and resulting totals are never updated. Starting thresholds give no spendable points. Each new level gives one plus an additional point every fifth level. Cap 50.

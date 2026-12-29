@@ -1,0 +1,330 @@
+[
+  {
+    "Strategy": "casual",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 1286.4,
+    "Level": 11.77,
+    "Points": 10.735,
+    "Orders": 3.005,
+    "Wallet": 2020375,
+    "Salary": 5500000,
+    "Bonus": 45375,
+    "KPI": 68.57268070818063,
+    "Warnings": 0,
+    "Achievements": 3.705,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "B": 70,
+      "C": 89,
+      "D": 31,
+      "N/A": 10
+    }
+  },
+  {
+    "Strategy": "efficient",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 2535.45,
+    "Level": 15.975,
+    "Points": 15.895,
+    "Orders": 5.78,
+    "Wallet": 2184687.5,
+    "Salary": 5500000,
+    "Bonus": 209687.5,
+    "KPI": 85.92336899674419,
+    "Warnings": 0,
+    "Achievements": 5.8,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 130,
+      "B": 70
+    }
+  },
+  {
+    "Strategy": "negotiator",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 2397.5,
+    "Level": 15.63,
+    "Points": 15.445,
+    "Orders": 5.255,
+    "Wallet": 2175750,
+    "Salary": 5500000,
+    "Bonus": 200750,
+    "KPI": 85.22812952787966,
+    "Warnings": 0,
+    "Achievements": 5.645,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 134,
+      "B": 64,
+      "C": 2
+    }
+  },
+  {
+    "Strategy": "compliance",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 2192.25,
+    "Level": 15.045,
+    "Points": 14.695,
+    "Orders": 5.04,
+    "Wallet": 2166468.75,
+    "Salary": 5500000,
+    "Bonus": 191468.75,
+    "KPI": 83.65448382173398,
+    "Warnings": 0,
+    "Achievements": 5.22,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 81,
+      "B": 116,
+      "C": 3
+    }
+  },
+  {
+    "Strategy": "aggressive",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 2463.225,
+    "Level": 15.85,
+    "Points": 15.755,
+    "Orders": 5.74,
+    "Wallet": 2035500,
+    "Salary": 5500000,
+    "Bonus": 60500,
+    "KPI": 83.05425351037849,
+    "Warnings": 0,
+    "Achievements": 5.885,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 67,
+      "B": 127,
+      "C": 6
+    }
+  },
+  {
+    "Strategy": "balanced",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 2503.05,
+    "Level": 15.89,
+    "Points": 15.755,
+    "Orders": 5.565,
+    "Wallet": 2210125,
+    "Salary": 5500000,
+    "Bonus": 235125,
+    "KPI": 86.30163268213283,
+    "Warnings": 0,
+    "Achievements": 5.775,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 147,
+      "B": 53
+    }
+  },
+  {
+    "Strategy": "savings",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 2505.525,
+    "Level": 15.925,
+    "Points": 15.79,
+    "Orders": 5.455,
+    "Wallet": 2164406.25,
+    "Salary": 5500000,
+    "Bonus": 189406.25,
+    "KPI": 85.36540140415148,
+    "Warnings": 0,
+    "Achievements": 5.78,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 133,
+      "B": 65,
+      "C": 2
+    }
+  },
+  {
+    "Strategy": "relationships",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 1995.8,
+    "Level": 14.495,
+    "Points": 14.05,
+    "Orders": 4.845,
+    "Wallet": 2095656.25,
+    "Salary": 5500000,
+    "Bonus": 120656.25,
+    "KPI": 78.84784493284505,
+    "Warnings": 0,
+    "Achievements": 4.525,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 9,
+      "B": 156,
+      "C": 35
+    }
+  },
+  {
+    "Strategy": "management",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 2549.95,
+    "Level": 16.015,
+    "Points": 15.935,
+    "Orders": 5.78,
+    "Wallet": 2200156.25,
+    "Salary": 5500000,
+    "Bonus": 225156.25,
+    "KPI": 85.81464148351668,
+    "Warnings": 0,
+    "Achievements": 5.8,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 128,
+      "B": 71,
+      "C": 1
+    }
+  },
+  {
+    "Strategy": "specialist",
+    "Mode": "quick",
+    "Difficulty": "Normal",
+    "Players": 200,
+    "Days": 5,
+    "Seed": 42,
+    "XP": 2526.975,
+    "Level": 16.005,
+    "Points": 15.9,
+    "Orders": 5.455,
+    "Wallet": 2222500,
+    "Salary": 5500000,
+    "Bonus": 247500,
+    "KPI": 86.8307400284902,
+    "Warnings": 0,
+    "Achievements": 5.73,
+    "FirstPromotionDay": 0,
+    "SpecializationDay": 0,
+    "Promoted": 0,
+    "Specialized": 0,
+    "Positions": {
+      "Junior Procurement Staff": 200
+    },
+    "Endings": {
+      "Langkah Berikutnya": 200
+    },
+    "Grades": {
+      "A": 167,
+      "B": 33
+    }
+  }
+]

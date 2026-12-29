@@ -1,0 +1,94 @@
+name: Release checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: po
+          POSTGRES_PASSWORD: test_ephemeral
+          POSTGRES_DB: po_ci_test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U po -d po_ci_test" --health-interval 5s --health-timeout 4s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://po:test_ephemeral@127.0.0.1:5432/po_ci_test?sslmode=disable
+      DATABASE_URL: postgres://po:test_ephemeral@127.0.0.1:5432/po_ci_test?sslmode=disable
+      AI_MODE: rule_based
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run test:coverage
+          npm run build
+          npx playwright test
+      - working-directory: backend
+        run: |
+          go mod verify
+          go vet ./...
+          go build ./...
+          go run ./cmd/seed
+          go test -coverprofile=coverage.out ./...
+          go tool cover -func=coverage.out
+          go test -race ./...
+          go build -o /tmp/po-api ./cmd/api
+      - name: Local Chrome journeys
+        run: |
+          mkdir -p screens docs/screenshots
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          /tmp/po-api > /tmp/po-api.log 2>&1 &
+          npm run dev -- --strictPort > /tmp/vite.log 2>&1 &
+          curl -fsS --retry 15 --retry-connrefused http://127.0.0.1:8080/ready
+          curl -fsS --retry 15 --retry-connrefused http://localhost:5173/play >/dev/null
+          npm run test:e2e
+          npm run test:golden
+          npm run test:world-memory
+          npm run test:browser
+          cd backend && go run ./cmd/reconcile
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ github.sha }}
+          path: |
+            backend/coverage.out
+            coverage/coverage-summary.json
+            playwright-report/
+            test-results/
+            screens/*.png
+            docs/screenshots/*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-${{ github.sha }}
+          path: dist
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export POSTGRES_PASSWORD="$(openssl rand -hex 32)" JWT_SECRET="$(openssl rand -hex 32)" ORIGINS=https://localhost
+          docker compose config -q
+          export COMPOSE_FILE=docker-compose.prod.yml
+          docker compose config -q
+          docker compose build
+          docker compose up -d --wait --wait-timeout 180
+          curl -fsS http://127.0.0.1:8088/ready
+          curl -fsS http://127.0.0.1:8088/play | grep -q 'PO Pending'
+          curl -fsS http://127.0.0.1:8088/api/v1/version
+          docker compose down

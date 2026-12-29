@@ -1,0 +1,15 @@
+drop view effective_quotes;
+alter table purchase_orders drop column accepted_revision;
+alter table purchase_order_items drop column negotiated_shipping;
+drop table invoice_checks;
+drop table ai_usage_logs;
+drop table wellbeing_history;
+drop table delayed_consequences;
+drop table event_instances;
+drop table market_history;
+drop table quotation_revisions;
+drop table negotiation_rounds;
+drop table negotiation_sessions;
+drop table npc_memories;
+drop table npc_states;
+drop table simulation_states;
