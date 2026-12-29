@@ -6,13 +6,13 @@ Ten laptops. A Rp120 million budget. A Friday deadline. Do you choose the cheape
 
 PO Pending is a browser game by **Riski Mardianto** set in a Jakarta procurement office. Walk to your desk, open the request, negotiate a better offer and check what actually arrives. The interface combines Indonesian dialogue with English business terms.
 
-**[Download the playable demo](docs/portfolio/PO-Pending-Demo.zip)** · [Watch the 79-second walkthrough](docs/portfolio/quick-demo.webm) · [Architecture](docs/ARCHITECTURE.md) · [API](backend/docs/openapi.yaml)
+**[Play in your browser](https://risktbh.github.io/po-pending/)** · [Download the offline demo](docs/portfolio/PO-Pending-Demo.zip) · [Watch the 79-second walkthrough](docs/portfolio/quick-demo.webm) · [Architecture](docs/ARCHITECTURE.md) · [API](backend/docs/openapi.yaml)
 
-[![The procurement team on the second floor of the Jakarta office](docs/screenshots/05-procurement-office.png)](docs/portfolio/PO-Pending-Demo.zip)
+[![The procurement team on the second floor of the Jakarta office](docs/screenshots/05-procurement-office.png)](https://risktbh.github.io/po-pending/)
 
 ## Play one order in four minutes
 
-Download the ZIP using GitHub's download button, extract it and open **index.html** in Chrome. No account, installation or internet connection is required. Choose **Replay** to start over.
+[Open the live demo](https://risktbh.github.io/po-pending/) to start immediately. For offline play, download the ZIP using GitHub's download button, extract it and open **index.html** in Chrome. No account, installation or internet connection is required. Choose **Replay** to start over.
 
 1. Select **Temui Dimas**, then **Meja saya** to open your workstation.
 2. Read Budi’s request in MailBox. Compare three quotes by price, quality and delivery.
