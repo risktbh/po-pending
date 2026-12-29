@@ -45,17 +45,9 @@ The build writes **release/demo/index.html**. [GitHub Pages instructions and bil
 
 ## Engineering overview
 
-```mermaid
-flowchart LR
-  Browser --> Nginx
-  Nginx --> SPA[React and Zustand]
-  SPA <--> Phaser[Phaser office]
-  SPA -->|REST via Nginx| API[Go and Gin]
-  API --> PostgreSQL
-  API -. optional social chat .-> Ollama[Local Qwen3]
-  API --> Rules[Negotiation rules]
-  Rules -. optional greeting .-> Provider
-```
+![PO Pending architecture. React and Phaser share the browser. Nginx routes REST requests to the Go API, which manages PostgreSQL, negotiation rules and optional dialogue.](docs/architecture.svg)
+
+In career mode, Nginx serves the React desktop and forwards API calls to Go. Phaser handles movement in the browser. The standalone demo runs entirely in the browser.
 
 Each career owns its clock, orders, conversations and progress. PostgreSQL row locks, expected versions and idempotency keys protect updates. Unique reward sources prevent repeat grants. The server checks a matching unverified invoice and committed ledger row before recording payment. The available budget is a generated column. A separate receipt history tracks the personal wallet.
 

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 474" width="960" height="474" role="img" aria-labelledby="title desc">
+  <title id="title">PO Pending · Career mode architecture</title>
+  <desc id="desc">React and Zustand exchange events with Phaser. Nginx serves the app and routes REST requests to Go and Gin. The API stores saves in PostgreSQL and applies negotiation rules. Optional dialogue uses local Qwen3 for social chat and an external provider for greetings.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#254c45"/>
+    </marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#203f39;text-anchor:middle;font-size:16px}
+      .title{font-size:20px;font-weight:bold}
+      .label{font-family:monospace;font-weight:bold;letter-spacing:2px;font-size:15px}
+      .box{stroke:#254c45;stroke-width:2;fill:#fffdf3}
+      .edge{fill:none;stroke:#254c45;stroke-width:2.5;marker-end:url(#arrow)}
+      .optional{stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <rect width="960" height="474" rx="16" fill="#fff8df"/>
+  <rect x="22" y="22" width="256" height="390" rx="12" fill="#d9e9d1"/>
+  <text class="label" x="150" y="58">BROWSER</text>
+  <text class="label" x="480" y="58">SERVER</text>
+  <text class="label" x="810" y="58">GAME SERVICES</text>
+  <g class="box">
+    <rect x="38" y="88" width="224" height="80" rx="8"/>
+    <rect x="38" y="280" width="224" height="80" rx="8"/>
+    <rect x="368" y="88" width="224" height="80" rx="8"/>
+    <rect x="368" y="280" width="224" height="80" rx="8" style="fill:#ffce60"/>
+    <rect x="698" y="88" width="224" height="80" rx="8"/>
+    <rect x="698" y="204" width="224" height="80" rx="8"/>
+    <rect x="698" y="320" width="224" height="80" rx="8" class="optional"/>
+    <rect x="368" y="394" width="224" height="64" rx="8" class="optional"/>
+  </g>
+  <g class="edge">
+    <path d="M150 171V277" marker-start="url(#arrow)"/>
+    <path d="M265 128H365" marker-start="url(#arrow)"/>
+    <path d="M480 171V277"/>
+    <path d="M592 300H620V128H695"/>
+    <path d="M592 329H650V244H695"/>
+    <path d="M810 284V317" class="optional"/>
+    <path d="M480 360V391" class="optional"/>
+  </g>
+  <g>
+    <text x="150" y="121" class="title">React + Zustand</text>
+    <text x="150" y="147">Desktop and UI state</text>
+    <text x="150" y="313" class="title">Phaser</text>
+    <text x="150" y="339">Office and movement</text>
+    <text x="194" y="229">Events</text>
+    <text x="315" y="115">HTTPS</text>
+    <text x="480" y="121" class="title">Nginx</text>
+    <text x="480" y="147">Static files and proxy</text>
+    <text x="522" y="229">REST</text>
+    <text x="480" y="313" class="title">Go + Gin</text>
+    <text x="480" y="339">Career and transactions</text>
+    <text x="810" y="121" class="title">PostgreSQL</text>
+    <text x="810" y="147">Saves and ledger</text>
+    <text x="810" y="237" class="title">Negotiation rules</text>
+    <text x="810" y="263">Offers and decisions</text>
+    <text x="810" y="353" class="title">External provider</text>
+    <text x="810" y="379">Greeting selection</text>
+    <text x="480" y="420" class="title">Ollama + Qwen3</text>
+    <text x="480" y="443">Local social chat</text>
+    <path d="M38 439H84" fill="none" stroke="#254c45" stroke-width="2.5" class="optional"/>
+    <text x="166" y="444">Optional service</text>
+  </g>
+</svg>
