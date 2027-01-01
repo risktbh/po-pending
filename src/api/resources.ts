@@ -132,7 +132,16 @@ const mail = z.object({
   is_starred: b,
   folder: s,
 });
-const chat = z.object({ contact: n, mine: b, body: s, minute: n, is_read: b });
+const chat = z.object({
+  contact: n,
+  mine: b,
+  body: s,
+  minute: n,
+  is_read: b,
+  dialogue_key: s.nullish(),
+  topic: s.nullish(),
+  day: n.nullish(),
+});
 const event = z.object({
   id,
   purchase_request_id: id.nullable(),
@@ -163,7 +172,7 @@ const notice = z.object({
 export async function communications(sid: string) {
   const [emails, messages, alerts] = await Promise.all([
     page(sid, "emails", mail),
-    page(sid, "messages", chat, false),
+    page(sid, "messages", chat),
     page(sid, "notifications", notice, false),
   ]);
   return {
@@ -190,6 +199,9 @@ export async function communications(sid: string) {
       .filter((m) => m.contact < 24)
       .map((m) => ({
         contact: m.contact,
+        key: m.dialogue_key ?? undefined,
+        topic: m.topic ?? undefined,
+        day: m.day ?? undefined,
         mine: m.mine,
         body: m.body,
         time: clock(m.minute),

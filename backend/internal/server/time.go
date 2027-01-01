@@ -9,12 +9,20 @@ import (
 
 func (r Repo) events(t game.Clock) {
 	type event struct {
-		ID, Kind, App, Body string
-		Minute, Contact     int
+		ID, Kind, App, Body, Occurrence string
+		Minute, Contact                 int
 	}
 	var due []event
-	check(r.db.Raw("select id,event_type kind,scheduled_minute as minute,payload->>'app' app,payload->>'body' body,(payload->>'contact')::int contact from game_events where game_save_id=? and scheduled_day=? and scheduled_minute<=? and processed_at is null order by scheduled_minute,id for update", r.save, t.CurrentDay, t.CurrentMinute).Scan(&due).Error)
+	check(r.db.Raw("select id,occurrence,event_type kind,scheduled_minute as minute,payload->>'app' app,payload->>'body' body,(payload->>'contact')::int contact from game_events where game_save_id=? and scheduled_day=? and scheduled_minute<=? and processed_at is null order by scheduled_minute,id for update", r.save, t.CurrentDay, t.CurrentMinute).Scan(&due).Error)
 	for _, e := range due {
+		// Older saves pre-scheduled the onboarding script for all 30 days.
+		if t.CurrentDay > 1 && e.Occurrence == strconv.Itoa(t.CurrentDay)+"-"+strconv.Itoa(e.Minute) {
+			switch e.Kind {
+			case "EMAIL_RECEIVED", "CHAT_RECEIVED", "SUPPLIER_MESSAGE", "TUTORIAL_TRIGGERED":
+				r.exec("update game_events set processed_at=now(),status='processed' where id=?", e.ID)
+				continue
+			}
+		}
 		if r.exec("insert into triggered_events(game_save_id,occurrence) select game_save_id,occurrence from game_events where id=? on conflict do nothing", e.ID) == 0 {
 			continue
 		}
@@ -88,6 +96,7 @@ func (r Repo) clockChange(t *game.Clock, op string, now time.Time, speed int) {
 		}
 		t.CurrentDay++
 		t.CurrentMinute = 480
+		r.promisedUpdates(*t)
 		t.Fraction = 0
 		t.Resume(now)
 		r.exec("update players set energy=100 where game_save_id=?", r.save)

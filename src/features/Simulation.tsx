@@ -194,12 +194,45 @@ type Preview = {
   total: number;
   savings: number;
 };
+function PriceOptions({
+  label,
+  unit,
+  target,
+  value,
+  onChange,
+}: {
+  label: string;
+  unit: number;
+  target: number;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const prices = [
+    ...new Set([
+      target,
+      ...[0.97, 0.95, 0.92, 0.9].map((ratio) => Math.floor(unit * ratio)),
+      Number(value),
+    ]),
+  ].filter((n) => n > 0);
+  return (
+    <select
+      aria-label={label}
+      value={value || target}
+      onChange={(e) => onChange(e.target.value)}
+    >
+      {prices.map((n) => (
+        <option key={n} value={n}>
+          {rp(n)} {n === target ? "· Target" : ""}
+        </option>
+      ))}
+    </select>
+  );
+}
 function Bargain({ s, q }: { s: Session; q: Quote }) {
   const { data: d, busy } = useSim(),
     [actions, set] = useState<Action[]>([]),
     [strategy, pick] = useState("price"),
     [price, type] = useState(String(s.target || "")),
-    [text, write] = useState(""),
     [preview, show] = useState<Preview>(),
     [confirm, ask] = useState(""),
     [why, note] = useState("");
@@ -221,29 +254,13 @@ function Bargain({ s, q }: { s: Session; q: Quote }) {
       done = true;
     };
   }, [url, s.version, waiting, s.status]);
-  async function check(free = false) {
+  async function check() {
     try {
-      const v = (await command(
-        url + (free ? "message" : "preview"),
-        "POST",
-        free
-          ? { Message: text }
-          : {
-              Strategy: strategy,
-              Price: ["price", "final"].includes(strategy) ? Number(price) : 0,
-              Justification: why,
-            },
-      )) as Preview;
-      if (v.intent === "ACCEPT_OFFER" || v.intent === "REJECT_OFFER") {
-        if (s.status !== "COUNTER_OFFERED")
-          throw new Error("Belum ada tawaran untuk dikonfirmasi.");
-        ask(v.intent === "ACCEPT_OFFER" ? "accept" : "reject");
-        return;
-      }
-      if (v.intent === "SMALL_TALK")
-        throw new Error("Pagi! Untuk obrolan biasa, pilih Chat.");
-      if (v.intent === "ASK_CLARIFICATION")
-        throw new Error("Harga di atas per unit. Total sudah termasuk ongkir.");
+      const v = (await command(url + "preview", "POST", {
+        Strategy: strategy,
+        Price: ["price", "final"].includes(strategy) ? Number(price) : 0,
+        Justification: why,
+      })) as Preview;
       show(v);
       ask("");
       useSim.setState({ error: "" });
@@ -390,19 +407,29 @@ function Bargain({ s, q }: { s: Session; q: Quote }) {
                       ))}
                     </select>
                     {["price", "final"].includes(strategy) && (
-                      <input
-                        type="number"
-                        aria-label="Unit offer"
+                      <PriceOptions
+                        label="Unit offer"
+                        unit={s.terms.Unit}
+                        target={s.target}
                         value={price}
-                        onChange={(e) => type(e.target.value)}
+                        onChange={type}
                       />
                     )}
                     {strategy === "partnership" && (
-                      <input
-                        placeholder="Business justification"
+                      <select
+                        aria-label="Alasan kerja sama"
                         value={why}
                         onChange={(e) => note(e.target.value)}
-                      />
+                      >
+                        <option value="">Pilih alasan kerja sama</option>
+                        {[
+                          "Mari bahas kemitraan untuk kebutuhan rutin.",
+                          "Mohon pertimbangkan harga kontrak.",
+                          "Kami ingin menjaga kesinambungan pasokan.",
+                        ].map((line) => (
+                          <option key={line}>{line}</option>
+                        ))}
+                      </select>
                     )}
                     <button disabled={!a} onClick={() => check()}>
                       Preview
@@ -414,21 +441,6 @@ function Bargain({ s, q }: { s: Session; q: Quote }) {
                       {a.Patience}
                     </small>
                   )}
-                  <form
-                    className="row"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      check(true);
-                    }}
-                  >
-                    <input
-                      className="grow"
-                      placeholder="Bisa Rp11 juta per unit?"
-                      value={text}
-                      onChange={(e) => write(e.target.value)}
-                    />
-                    <button disabled={!text.trim()}>Review message</button>
-                  </form>
                 </>
               )}
               <div className="row">
@@ -508,10 +520,12 @@ export function Trade({ code }: { code: number }) {
           </b>
           <label>
             Target per unit{" "}
-            <input
-              type="number"
-              value={target || suggested}
-              onChange={(e) => set(e.target.value)}
+            <PriceOptions
+              label="Target per unit"
+              unit={q.unit_price}
+              target={suggested}
+              value={target}
+              onChange={set}
             />
           </label>
           <button
@@ -781,7 +795,10 @@ export function Extras({ app }: { app: string }) {
     return (
       <div className="simBox">
         <b>Dialogue & difficulty</b>
-        {d.ai.local_chat && <small>OfficeChat · {w.mode === "RULE_BASED" ? "Aturan lokal. Pilih AUTO untuk Qwen3." : "Qwen3 4B lokal untuk obrolan santai. Jika model tidak tersedia, NPC memakai aturan lokal."}</small>}
+        <small>
+          OfficeChat menggunakan pilihan dialog. Pengaturan AI berlaku untuk
+          sapaan negosiasi.
+        </small>
         <div className="row">
           <select
             aria-label="Dialogue mode"
@@ -824,7 +841,9 @@ export function Extras({ app }: { app: string }) {
           </label>
         </div>
         <small>
-          {d.ai.available ? "OpenAI greetings configured" : "OpenAI greetings off"}{" "}
+          {d.ai.available
+            ? "OpenAI greetings configured"
+            : "OpenAI greetings off"}{" "}
           · {d.usage.requests} requests · {d.usage.tokens} tokens. Market
           indices update daily. Fixed orders stay locked.
         </small>

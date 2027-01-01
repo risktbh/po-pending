@@ -8,7 +8,8 @@ p.on("pageerror", (e) => errors.push(e.message));
 p.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
-p.setDefaultNavigationTimeout(120000);await p.goto((process.env.PO_TEST_URL ?? "http://localhost:5173")+"/play");
+p.setDefaultNavigationTimeout(120000);
+await p.goto((process.env.PO_TEST_URL ?? "http://localhost:5173") + "/play");
 await p.waitForTimeout(800);
 const shot = async (name) => {
   await p.waitForTimeout(350);
@@ -39,7 +40,14 @@ await shot("hub");
 await p.keyboard.press("Escape");
 await mentor("OfficeChat");
 await p.locator(".contacts button").first().click();
-await click("Siap, saya cek dulu ya.");
+await p
+  .locator(".dialogue-options button")
+  .filter({ hasText: "boleh minta arahan" })
+  .click();
+await p
+  .locator(".log")
+  .getByText(/Siapkan pembanding harga/)
+  .waitFor();
 await mentor("ProcureERP");
 await click("Approval Center");
 await click("View");
@@ -118,4 +126,3 @@ await p.getByRole("button", { name: "Confirm", exact: true }).click();
 await shot("phone");
 await browser.close();
 assert.deepEqual(errors, []);
-

@@ -1,0 +1,1127 @@
+[
+  {
+    "key": "update",
+    "warm": "Makasih, kabar begini bikin aku lebih mudah mengatur jadwal.",
+    "guarded": "Saya catat dulu. Kalau ada perubahan, mohon beri kepastian secepatnya.",
+    "variants": [
+      "Baik, aku catat. Terima kasih sudah mengabari.",
+      "Oke, kalau ada perubahan kabari lagi, ya."
+    ],
+    "line": "Saya mau memberi kabar soal progres permintaan ini.",
+    "reply": "Oke, kabari kalau ada yang menghambat.",
+    "delta": 1
+  },
+  {
+    "key": "deadline",
+    "line": "Kapan barangnya dibutuhkan?",
+    "reply": "",
+    "delta": 0
+  },
+  {
+    "key": "status",
+    "line": "Sudah sampai tahap mana?",
+    "reply": "",
+    "delta": 0
+  },
+  {
+    "key": "promise",
+    "warm": "Oke, aku pegang janjimu. Besok kita cocokkan lagi, ya.",
+    "guarded": "Besok saya tunggu kabar tertulis, termasuk kalau belum ada perubahan.",
+    "line": "Besok saya kabari perkembangannya.",
+    "reply": "Baik, besok saya tunggu kabarnya, ya.",
+    "delta": 0
+  },
+  {
+    "key": "late",
+    "line": "Saya lagi sibuk. Jangan ditagih terus.",
+    "reply": "Saya cuma perlu kepastian supaya tim bisa atur jadwal. Lain kali bilang saja kalau butuh waktu.",
+    "delta": -3
+  },
+  {
+    "key": "repair",
+    "warm": "Makasih sudah bilang begitu. Kita mulai lagi, yuk.",
+    "guarded": "Aku hargai permintaan maafmu. Aku masih perlu waktu sebentar.",
+    "line": "Maaf, tadi saya terlalu ketus.",
+    "reply": "Makasih sudah bilang begitu. Kita lanjut pelan-pelan, ya.",
+    "delta": 1
+  },
+  {
+    "key": "thanks",
+    "warm": "Sama-sama. Senang bisa kerja bareng kamu. Kalau mentok, kabari aku lagi.",
+    "guarded": "Sama-sama. Lain kali kita bahas lebih tenang, ya.",
+    "variants": ["Sama-sama. Semoga lancar, ya.", "Siap, senang bisa bantu."],
+    "line": "Makasih sudah bantu, ya.",
+    "reply": "Sama-sama. Senang bisa bantu.",
+    "delta": 1
+  },
+  {
+    "key": "lunch",
+    "warm": "Aku sengaja nunggu kamu. Bareng ke kantin, yuk?",
+    "guarded": "Hari ini aku mau makan sendiri dulu, ya.",
+    "variants": [
+      "Perut sudah bunyi dari tadi. Mau ke kantin bareng?",
+      "Belum sempat. Bareng, yuk?"
+    ],
+    "line": "Sudah makan?",
+    "reply": "Belum nih. Mau bareng ke kantin?",
+    "delta": 0
+  },
+  {
+    "key": "join",
+    "line": "Yuk, kita bareng.",
+    "reply": "Asyik. Cari tempat dekat jendela, yuk.",
+    "delta": 1
+  },
+  {
+    "key": "skip",
+    "line": "Nanti dulu, masih ada kerjaan.",
+    "reply": "Oke, jangan sampai lupa makan, ya.",
+    "delta": 0
+  },
+  {
+    "key": "0",
+    "warm": "Saya mau dengar pendapatmu. Kalau selisihnya kecil, pilih harga rendah atau kurangi risiko telat?",
+    "guarded": "Saya perlu alasan yang jelas. Mana yang kamu utamakan, harga atau risiko telat?",
+    "line": "Pak, apa yang paling penting saat memilih vendor?",
+    "reply": "Saya lihat total biaya dan risiko telatnya. Kalau beda tipis, mana yang kamu pilih?",
+    "delta": 0
+  },
+  {
+    "key": "fast",
+    "line": "Yang bisa menjamin waktu kirim, Pak.",
+    "reply": "Masuk akal kalau waktunya mepet. Minta kepastian tertulis dari vendor.",
+    "delta": 1
+  },
+  {
+    "key": "cheap",
+    "line": "Yang paling murah, Pak.",
+    "reply": "Cek ongkir dan garansinya dulu. Harga satuan belum menggambarkan biaya akhirnya.",
+    "delta": 0
+  },
+  {
+    "key": "1",
+    "line": "Bu, apa yang perlu saya cek sebelum pengajuan?",
+    "reply": "Pastikan totalnya sudah termasuk pajak dan ongkir. Dua itu yang sering bikin anggaran meleset.",
+    "delta": 0
+  },
+  {
+    "key": "2",
+    "warm": "Kamu tahu sendiri ritual instalasiku. Kalau kirimannya mepet, semua akun harus kusiapkan sekaligus.",
+    "guarded": "Aku perlu waktu buat instalasi. Tolong pastikan jumlah dan tanggal kirimnya dulu.",
+    "line": "Bud, kenapa laptopnya perlu datang lebih awal?",
+    "reply": "Aku masih harus pasang aplikasi satu-satu. Kalau datang pas hari pertama, anak baru cuma bisa nonton aku kerja 😅",
+    "delta": 0
+  },
+  {
+    "key": "batch",
+    "line": "Bagaimana kalau dikirim bertahap?",
+    "reply": "Bisa dipertimbangkan. Aku perlu jumlah dan tanggal tiap kiriman buat atur instalasi.",
+    "delta": 1
+  },
+  {
+    "key": "3",
+    "line": "Sin, persiapan orientasi gimana?",
+    "reply": "Masih nyocokin jadwal HR sama IT. Kalau ada kabar laptop, tolong bilang ke Budi juga ya.",
+    "delta": 0
+  },
+  {
+    "key": "4",
+    "line": "Gus, kalau kode barang beda gimana?",
+    "reply": "Pisahkan dulu. Catat di inspeksi sebelum tanda tangan, meski dusnya kelihatan sama.",
+    "delta": 0
+  },
+  {
+    "key": "5",
+    "warm": "Nah, kasus favorit kita lagi! Kalau semuanya mendesak, lo bakal mulai dari mana?",
+    "guarded": "Gue lagi banyak kerjaan. Coba urutkan dulu mana yang paling mendesak.",
+    "line": "Mas, gimana kalau semua email minta cepat?",
+    "reply": "Haha, klasik. Coba tanya, kalau telat sehari, kerjaan siapa yang berhenti?",
+    "delta": 0
+  },
+  {
+    "key": "priority",
+    "line": "Kalau semuanya tetap mendesak?",
+    "reply": "Mulai dari yang waktu kirimnya paling mepet. Kalau masih seri, ajak Pak Bambang diskusi.",
+    "delta": 1
+  },
+  {
+    "key": "6",
+    "line": "Pak, boleh pakai komponen pengganti?",
+    "reply": "Kirim spesifikasinya ke produksi dulu. Kami perlu cek kecocokannya.",
+    "delta": 0
+  },
+  {
+    "key": "7",
+    "line": "Teman-teman, ada tips buat staf baru?",
+    "reply": "Dimas: Jangan percaya kata ‘terakhir’ di nama file revisi 😄",
+    "delta": 0
+  },
+  {
+    "key": "8",
+    "line": "Tim, apa yang perlu disiapkan sebelum truk datang?",
+    "reply": "Agus: Titip nomor PO, jumlah koli, dan perkiraan jam tibanya, ya.",
+    "delta": 0
+  },
+  {
+    "key": "vendor",
+    "warm": "Untuk kerja sama kita, boleh saya coba ajukan. Bahas harga satuan atau ongkir dulu?",
+    "guarded": "Saya belum bisa janji diskon. Mau saya cek harga satuan atau ongkir dulu?",
+    "variants": ["Boleh, Kak. Kita mulai dari ongkir atau harga satuan?"],
+    "line": "Apakah harganya masih bisa dibahas?",
+    "reply": "Bisa, Kak. Mau bahas harga satuan atau ongkir?",
+    "delta": 0
+  },
+  {
+    "key": "unit",
+    "line": "Harga satuannya dulu, ya.",
+    "reply": "Kirim target per unit lewat negosiasi di SupplierHub, ya. Nanti kami cek hitungannya.",
+    "delta": 0
+  },
+  {
+    "key": "shipping",
+    "line": "Bisa dibantu untuk ongkirnya?",
+    "reply": "Boleh, Kak. Ajukan lewat negosiasi supaya perubahan ongkir masuk penawaran tertulis.",
+    "delta": 0
+  },
+  {
+    "key": "terms",
+    "line": "Bagaimana cara memastikan jadwal kirim?",
+    "reply": "Cek waktu pengiriman di penawaran. Setelah ada PO, cocokkan tanggalnya dengan tim kami.",
+    "delta": 0
+  },
+  {
+    "key": "spec",
+    "line": "Mohon konfirmasi spesifikasi dan jumlahnya.",
+    "reply": "Silakan gunakan rincian di lampiran PR. Jika ada perbedaan, kabari sebelum memesan.",
+    "delta": 0
+  },
+  {
+    "key": "mail",
+    "line": "Terima kasih atas informasinya. Saya akan meninjau dokumennya terlebih dahulu.",
+    "reply": "Baik, terima kasih. Silakan hubungi saya jika perlu penjelasan tambahan.",
+    "delta": 1
+  },
+  {
+    "key": "help",
+    "warm": "Boleh, sini kita cek bareng. Mulai dari biaya atau jadwal kirim?",
+    "guarded": "Tolong tentukan fokusnya dulu. Biaya atau jadwal kirim?",
+    "line": "Mohon bantuannya untuk meninjau dokumen ini.",
+    "reply": "Baik. Bagian mana yang perlu saya perhatikan?",
+    "delta": 0
+  },
+  {
+    "key": "hold",
+    "line": "Saya belum bisa memastikan tanggal pengiriman sebelum ada konfirmasi vendor.",
+    "reply": "Baik, saya tunggu kepastian dari vendor sebelum mengatur jadwal.",
+    "delta": 0
+  },
+  {
+    "key": "social",
+    "warm": "Baru mau cerita ke kamu! Inbox penuh lagi. Kamu juga dikejar email?",
+    "guarded": "Lagi penuh pikiran. Kasih aku waktu sebentar, ya.",
+    "variants": [
+      "Tadi rasanya baru buka laptop, tahu-tahu jam sudah jalan jauh. Kamu juga sibuk?",
+      "Lumayan ramai. Kamu sempat istirahat?"
+    ],
+    "line": "Hari ini sibuk banget, ya?",
+    "reply": "Lumayan. Baru beres satu urusan, sudah ada dua email baru. Kamu juga begitu?",
+    "delta": 0
+  },
+  {
+    "key": "same",
+    "line": "Iya, inbox rasanya nggak pernah kosong.",
+    "reply": "Senasib! Satu per satu aja, yang penting sempat istirahat.",
+    "delta": 0
+  },
+  {
+    "key": "cost",
+    "line": "Tolong cek rincian biayanya.",
+    "reply": "Baik, kita cocokkan jumlah, harga satuan, dan ongkir dengan dokumen.",
+    "delta": 0
+  },
+  {
+    "key": "timing",
+    "line": "Tolong perhatikan jadwal kirimnya.",
+    "reply": "Siap. Kita cocokkan waktu kirim dengan tanggal kebutuhan di PR.",
+    "delta": 0
+  },
+  {
+    "key": "break",
+    "line": "Rehat sebentar, yuk.",
+    "reply": "Boleh banget. Aku baru mau ambil minum.",
+    "delta": 0
+  },
+  {
+    "key": "later",
+    "line": "Sebentar lagi, aku bereskan satu hal dulu.",
+    "reply": "Oke. Aku duluan, nanti susul aja.",
+    "delta": 0
+  },
+  {
+    "key": "manager",
+    "warm": "Saya percaya pertimbanganmu. Bawa pembanding harga dan jelaskan risiko kirimnya, ya.",
+    "guarded": "Saya perlu pembanding harga tertulis dan alasan pilihanmu sebelum menilai pengajuan ini.",
+    "variants": [
+      "Bawa dua penawaran yang bisa dibandingkan. Saya perlu tahu biaya akhirnya dan risiko kalau terlambat."
+    ],
+    "line": "Pak, boleh minta arahan untuk pengajuan ini?",
+    "reply": "Boleh. Siapkan pembanding harga, waktu kirim, dan alasan pemilihan vendor.",
+    "delta": 0
+  },
+  {
+    "key": "budi",
+    "line": "Bud, kalau ada kepastian kirim, langsung aku kabari.",
+    "reply": "Makasih! Aku bisa atur jadwal instalasi begitu tanggalnya jelas.",
+    "delta": 1
+  },
+  {
+    "key": "link0",
+    "line": "Bisa teruskan pertimbangannya ke Pak Bambang?",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 0,
+    "incoming": "Saya sudah menerima konteksnya. Apa yang paling kamu pertimbangkan saat memilih vendor?"
+  },
+  {
+    "key": "answer0",
+    "line": "Saya pertimbangkan risiko keterlambatan, Pak.",
+    "reply": "Bagus. Sertakan selisih harga dan berapa hari yang bisa kita hemat.",
+    "delta": 0
+  },
+  {
+    "key": "link1",
+    "line": "Tolong libatkan Bu Ratna untuk cek biaya.",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 1,
+    "incoming": "Saya dapat kabar soal pengajuan ini. Totalnya sudah memperhitungkan ongkir?"
+  },
+  {
+    "key": "answer1",
+    "line": "Saya cocokkan dulu dengan rincian penawaran, Bu.",
+    "reply": "Sekalian cek pajaknya, ya. Kalau nilainya belum jelas, minta rincian tertulis.",
+    "delta": 0
+  },
+  {
+    "key": "link2",
+    "line": "Boleh koordinasikan jadwalnya dengan Budi?",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 2,
+    "incoming": "Aku dengar ada pertanyaan soal jadwal. Aku perlu waktu buat instalasi sebelum perangkat dipakai."
+  },
+  {
+    "key": "answer2",
+    "line": "Kalau datang bertahap, bisa mulai dari sebagian dulu?",
+    "reply": "Bisa. Kirim daftar perangkat dan perkiraan tanggal per kiriman, ya.",
+    "delta": 0
+  },
+  {
+    "key": "link3",
+    "line": "Bisa ajak Sinta membahas jadwal orientasi?",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 3,
+    "incoming": "Budi perlu waktu untuk instalasi, ya? Aku bisa atur urutan sesi orientasi kalau tahu perkiraan waktunya."
+  },
+  {
+    "key": "answer3",
+    "line": "Dahulukan sesi yang tidak butuh perangkat, bisa?",
+    "reply": "Bisa, sesi pengenalan tim dulu. Kabari aku kalau jadwal kirimnya sudah pasti.",
+    "delta": 0
+  },
+  {
+    "key": "link4",
+    "line": "Tolong koordinasikan penerimaan dengan Agus.",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 4,
+    "incoming": "Aku dapat kabar soal barang ini. Ada yang perlu dicek khusus saat bongkar?"
+  },
+  {
+    "key": "answer4",
+    "line": "Cocokkan kode dan jumlahnya dulu, Gus.",
+    "reply": "Siap. Kalau ada selisih, kita pisahkan barangnya dan catat di inspeksi.",
+    "delta": 0
+  },
+  {
+    "key": "link5",
+    "line": "Bisa minta Dimas bantu meninjau prioritas?",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 5,
+    "incoming": "Gue dengar lo lagi nyusun prioritas. Mau mulai dari tenggat atau risiko kalau telat?"
+  },
+  {
+    "key": "answer5",
+    "line": "Mulai dari dampaknya kalau telat, Mas.",
+    "reply": "Nah, tanya tim pemakai siapa yang bakal terhambat. Baru kita bandingin sama waktu kirimnya.",
+    "delta": 0
+  },
+  {
+    "key": "link6",
+    "line": "Boleh minta Pak Hendra cek kebutuhan produksi?",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 6,
+    "incoming": "Tim produksi perlu memastikan spesifikasinya. Ada usulan barang pengganti?"
+  },
+  {
+    "key": "answer6",
+    "line": "Kalau ada alternatif, saya kirim detailnya dulu, Pak.",
+    "reply": "Betul. Tunggu konfirmasi tim teknis sebelum mengubah spesifikasi.",
+    "delta": 0
+  },
+  {
+    "key": "link7",
+    "line": "Bisa bahas pembandingnya di grup Procurement?",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 7,
+    "incoming": "Rani: Aku buka pembahasan di grup. Mau kita bandingkan dari sisi mana dulu?"
+  },
+  {
+    "key": "answer7",
+    "line": "Tolong bandingkan total setelah ongkir.",
+    "reply": "Rani: Oke. Pisahkan ongkir dari harga satuan supaya gampang dicek Finance.",
+    "delta": 0
+  },
+  {
+    "key": "link8",
+    "line": "Tolong hubungkan saya dengan tim Logistik.",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 8,
+    "incoming": "Tim Logistik di sini. Kalau jadwalnya sudah pasti, apa yang perlu kami koordinasikan?"
+  },
+  {
+    "key": "answer8",
+    "line": "Tolong cek kesiapan area bongkar dengan gudang.",
+    "reply": "Siap. Kami butuh nomor PO dan jam tiba sebelum mengatur giliran truk.",
+    "delta": 0
+  },
+  {
+    "key": "link9",
+    "line": "Bisa hubungkan saya dengan supplier di PO?",
+    "reply": "Sudah saya teruskan. Cek pesan masuk di OfficeChat, ya.",
+    "delta": 0,
+    "target": 9,
+    "incoming": "Kami menerima pertanyaan terkait pesanan ini. Apa yang ingin dikonfirmasi?"
+  },
+  {
+    "key": "answer9",
+    "line": "Tolong konfirmasi prosedur perubahan jadwal.",
+    "reply": "Kalau jadwal berubah, kami perlu konfirmasi tertulis. Cocokkan tanggal terakhir dengan PO sebelum penerimaan.",
+    "delta": 0
+  },
+  {
+    "key": "sales0",
+    "line": "Garansi laptop mulai dihitung kapan?",
+    "reply": "Tergantung ketentuan tipe yang dipilih, Kak. Minta tanggal mulai dan cakupan servisnya dicantumkan sebelum setuju, ya.",
+    "delta": 0
+  },
+  {
+    "key": "detail0",
+    "line": "Bisa sekalian minta daftar nomor seri?",
+    "reply": "Bisa diminta saat pengiriman. Cocokkan dengan unit yang diterima supaya klaimnya mudah.",
+    "delta": 0
+  },
+  {
+    "key": "sales1",
+    "line": "Bagaimana memastikan tipe laptopnya sesuai?",
+    "reply": "Cocokkan kode model lengkapnya, termasuk akhiran. Nama seri yang sama bisa punya kapasitas memori berbeda.",
+    "delta": 0
+  },
+  {
+    "key": "detail1",
+    "line": "Apa saja yang perlu dicocokkan?",
+    "reply": "RAM, penyimpanan, prosesor dan lisensi. Minta detail itu per model, jangan cuma nama seri.",
+    "delta": 0
+  },
+  {
+    "key": "sales2",
+    "line": "Kalau perangkat dikirim bertahap, apa yang perlu disiapkan?",
+    "reply": "Bagi dulu jumlahnya per tujuan, Kak. Nanti kita bisa bahas jadwal masing-masing pengiriman.",
+    "delta": 0
+  },
+  {
+    "key": "detail2",
+    "line": "Ongkirnya ikut berubah?",
+    "reply": "Bisa berubah. Minta total untuk semua pengiriman sebelum membandingkan penawaran.",
+    "delta": 0
+  },
+  {
+    "key": "sales3",
+    "line": "Bagaimana cara membandingkan harga alat tulis?",
+    "reply": "Samakan satuannya dulu. Satu kotak belum tentu isinya sama antar merek.",
+    "delta": 0
+  },
+  {
+    "key": "detail3",
+    "line": "Boleh minta harga per buah?",
+    "reply": "Boleh. Cantumkan juga kebutuhan totalnya supaya pembulatan per kotak terlihat.",
+    "delta": 0
+  },
+  {
+    "key": "sales4",
+    "line": "Untuk kertas, data apa yang perlu saya kirim?",
+    "reply": "Ukuran, gramatur, jumlah rim dan isi per rim. Kalau buat printer tertentu, sebutkan tipenya juga.",
+    "delta": 0
+  },
+  {
+    "key": "detail4",
+    "line": "Kalau kemasan luar basah?",
+    "reply": "Foto kondisi kardus waktu diterima dan periksa rim di dalamnya sebelum tanda tangan.",
+    "delta": 0
+  },
+  {
+    "key": "sales5",
+    "line": "Apa yang harus dicek saat menerima helm?",
+    "reply": "Cek kondisi cangkang, pengikat dan labelnya. Cocokkan dengan spesifikasi yang diminta tim keselamatan.",
+    "delta": 0
+  },
+  {
+    "key": "detail5",
+    "line": "Bisa minta dokumen produknya?",
+    "reply": "Bisa diajukan per tipe. Beri tahu kami dokumen yang diminta tim keselamatan.",
+    "delta": 0
+  },
+  {
+    "key": "sales6",
+    "line": "Apa cukup mengirim foto komponen mesin?",
+    "reply": "Foto membantu, tapi kami juga perlu nomor komponen dan tipe mesin supaya nggak salah ukuran.",
+    "delta": 0
+  },
+  {
+    "key": "detail6",
+    "line": "Kalau nomor komponennya sudah pudar?",
+    "reply": "Kirim foto pelat mesin dan gambar teknik. Minta tim produksi cek kecocokannya dulu.",
+    "delta": 0
+  },
+  {
+    "key": "sales7",
+    "line": "Ukuran seragam belum final. Mulai dari mana?",
+    "reply": "Mulai dari tabel ukuran dan contoh kain. Angka per ukuran bisa direkap setelah dicoba.",
+    "delta": 0
+  },
+  {
+    "key": "detail7",
+    "line": "Kapan daftar ukurannya dikunci?",
+    "reply": "Sebelum kain dipotong. Minta HR konfirmasi daftar terakhir secara tertulis.",
+    "delta": 0
+  },
+  {
+    "key": "sales8",
+    "line": "Pengiriman kursi perlu ruang seperti apa?",
+    "reply": "Tergantung dikirim terakit atau per dus. Cek lebar pintu dan kapasitas lift dulu, ya.",
+    "delta": 0
+  },
+  {
+    "key": "detail8",
+    "line": "Perakitan sudah termasuk?",
+    "reply": "Lihat rincian jasa di penawaran. Kalau belum tertulis, minta angkanya dipisah dari ongkir.",
+    "delta": 0
+  },
+  {
+    "key": "sales9",
+    "line": "Bagaimana memilih ukuran kardus?",
+    "reply": "Kirim ukuran barang dan ruang untuk pelindungnya. Yang dipakai ukuran dalam kardus, ya.",
+    "delta": 0
+  },
+  {
+    "key": "detail9",
+    "line": "Kalau pengiriman antarpulau?",
+    "reply": "Sebutkan lama perjalanan dan risiko lembap. Kami perlu itu sebelum mengusulkan bahan.",
+    "delta": 0
+  },
+  {
+    "key": "sales10",
+    "line": "Data apa yang dibutuhkan untuk jadwal truk?",
+    "reply": "Alamat, jam bongkar, jumlah koli, dan berat total. Ada batas tinggi kendaraan di lokasi?",
+    "delta": 0
+  },
+  {
+    "key": "detail10",
+    "line": "Saya cek dulu dengan Logistik.",
+    "reply": "Sekalian tanyakan jalur masuk dan siapa yang bisa dihubungi sopir.",
+    "delta": 0
+  },
+  {
+    "key": "sales11",
+    "line": "Jumlah peserta masih berubah, gimana ya?",
+    "reply": "Kirim perkiraan dan jam acara dulu. Nanti sepakati batas waktu perubahan jumlah porsi.",
+    "delta": 0
+  },
+  {
+    "key": "detail11",
+    "line": "Kalau ada kebutuhan menu khusus?",
+    "reply": "Pisahkan jumlahnya per menu dan beri label yang jelas di pesanan, ya.",
+    "delta": 0
+  },
+  {
+    "key": "sales12",
+    "line": "Kalau model perangkat sudah berganti?",
+    "reply": "Minta tabel perbandingan model lama dan baru. Kami bisa bahas selisih spesifikasinya dengan IT.",
+    "delta": 0
+  },
+  {
+    "key": "detail12",
+    "line": "Apakah pengganti langsung bisa dipesan?",
+    "reply": "Tunggu persetujuan IT dan revisi penawaran dulu supaya kode modelnya sama.",
+    "delta": 0
+  },
+  {
+    "key": "sales13",
+    "line": "Apa yang perlu disiapkan untuk instalasi mesin?",
+    "reply": "Layout lokasi, daya yang tersedia dan jadwal berhenti mesin. Teknisi perlu menilai kondisinya dulu.",
+    "delta": 0
+  },
+  {
+    "key": "detail13",
+    "line": "Bagaimana dengan pelatihan operator?",
+    "reply": "Minta jumlah sesi dan pesertanya dirinci dalam penawaran agar biayanya jelas.",
+    "delta": 0
+  },
+  {
+    "key": "sales14",
+    "line": "Kalau stok ATK beberapa item kosong?",
+    "reply": "Kami bisa bahas pengiriman terpisah. Tandai dulu barang yang benar-benar dibutuhkan minggu ini.",
+    "delta": 0
+  },
+  {
+    "key": "detail14",
+    "line": "Kalau ganti merek?",
+    "reply": "Minta contoh atau spesifikasi pengganti dulu, lalu konfirmasi dengan pengguna.",
+    "delta": 0
+  },
+  {
+    "key": "close",
+    "line": "Penerimaan sudah tercatat. Terima kasih atas bantuannya.",
+    "reply": "Sama-sama. Simpan bukti penerimaannya bersama PO, ya.",
+    "delta": 1
+  },
+  {
+    "key": "lessons",
+    "line": "Apa yang perlu dicatat untuk pesanan berikutnya?",
+    "reply": "Bandingkan tanggal tiba dengan rencana awal. Catat juga kalau ada perubahan jumlah atau biaya.",
+    "delta": 0
+  },
+  {
+    "key": "rush",
+    "line": "@rush",
+    "reply": "",
+    "delta": 0,
+    "actor": 2,
+    "lines": [
+      "Tim baru masuk sebentar lagi. Kalau kita tunggu semua penawaran, sempat nggak buat instalasi?",
+      "HR baru nanya lagi. Aku perlu waktu buat pasang aplikasi. Ada cara supaya perangkat pertama datang lebih awal?"
+    ],
+    "picks": ["split", "rushall", "waitbid"]
+  },
+  {
+    "key": "split",
+    "line": "Aku cek opsi kirim bertahap dan total ongkirnya dulu.",
+    "reply": "Boleh. Kalau ada dua gelombang, aku bisa atur giliran instalasi.",
+    "delta": 2,
+    "scene": "rush",
+    "next": "freight"
+  },
+  {
+    "key": "rushall",
+    "line": "Kita prioritaskan yang paling cepat. Biayanya dibahas setelah itu.",
+    "reply": "Aku terbantu soal waktu, tapi coba pastikan Finance tahu risikonya, ya.",
+    "delta": 1,
+    "scene": "rush",
+    "next": "overrun"
+  },
+  {
+    "key": "waitbid",
+    "line": "Tunggu semua penawaran dulu. Bisa atur ulang orientasi?",
+    "reply": "Aku coba hubungi Sinta. Kalau ada perubahan, jangan tunggu aku nanya lagi.",
+    "delta": 0,
+    "scene": "rush",
+    "next": "onboard"
+  },
+  {
+    "key": "freight",
+    "line": "@freight",
+    "reply": "",
+    "delta": 0,
+    "actor": 1,
+    "lines": [
+      "Budi bilang kamu sedang mempertimbangkan dua pengiriman. Siapa yang menanggung ongkir kedua?"
+    ],
+    "picks": ["compare", "single", "ignorefee"]
+  },
+  {
+    "key": "compare",
+    "line": "Saya minta dua simulasi biaya sebelum mengajukan pilihan.",
+    "reply": "Bagus. Lampirkan selisih ongkir dan waktu yang bisa dihemat.",
+    "delta": 2,
+    "scene": "freight",
+    "score": 1
+  },
+  {
+    "key": "single",
+    "line": "Saya usulkan satu pengiriman dan koordinasikan jadwal dengan HR.",
+    "reply": "Itu menjaga biaya. Pastikan Budi punya waktu untuk instalasi.",
+    "delta": 1,
+    "scene": "freight",
+    "next": "onboard"
+  },
+  {
+    "key": "ignorefee",
+    "line": "Anggap saja ongkir kedua gratis dulu.",
+    "reply": "Jangan pakai angka yang belum dikonfirmasi. Saya perlu rincian tertulis.",
+    "delta": -3,
+    "scene": "freight",
+    "score": -1
+  },
+  {
+    "key": "overrun",
+    "line": "@overrun",
+    "reply": "",
+    "delta": 0,
+    "actor": 1,
+    "lines": [
+      "IT ingin mengejar jadwal. Kalau biaya ekspres melewati anggaran, apa rencanamu?"
+    ],
+    "picks": ["cap", "escalate", "hide"]
+  },
+  {
+    "key": "cap",
+    "line": "Saya cari opsi tercepat yang masih masuk anggaran.",
+    "reply": "Baik. Tunjukkan juga opsi biasa supaya selisihnya jelas.",
+    "delta": 2,
+    "scene": "overrun",
+    "score": 1
+  },
+  {
+    "key": "escalate",
+    "line": "Saya bawa selisih biaya dan risikonya ke Pak Bambang.",
+    "reply": "Itu bisa dibahas. Bawa juga batas waktu dari IT.",
+    "delta": 1,
+    "scene": "overrun",
+    "next": "managerCheck"
+  },
+  {
+    "key": "hide",
+    "line": "Kita bahas kelebihan biayanya setelah barang datang.",
+    "reply": "Saya tidak bisa mendukung cara itu. Tim harus tahu risikonya dari awal.",
+    "delta": -4,
+    "scene": "overrun",
+    "score": -1
+  },
+  {
+    "key": "onboard",
+    "line": "@onboard",
+    "reply": "",
+    "delta": 0,
+    "actor": 3,
+    "lines": [
+      "Budi perlu waktu tambahan. Kalau perangkat belum siap, sesi orientasi mana yang bisa jalan dulu?"
+    ],
+    "picks": ["rotate", "asklead", "cancel"]
+  },
+  {
+    "key": "rotate",
+    "line": "Mulai dari pengenalan tim. Instalasi bisa menyusul per kelompok.",
+    "reply": "Cocok. Aku susun urutan sesi dan cek lagi dengan Budi.",
+    "delta": 2,
+    "scene": "onboard",
+    "score": 1
+  },
+  {
+    "key": "asklead",
+    "line": "Kita minta arahan Pak Bambang dulu.",
+    "reply": "Baik. Aku siapkan jumlah peserta yang terdampak.",
+    "delta": 0,
+    "scene": "onboard",
+    "next": "managerCheck"
+  },
+  {
+    "key": "cancel",
+    "line": "Batalkan saja semua sesi.",
+    "reply": "Tunggu dulu, beberapa sesi bisa jalan tanpa laptop. Aku perlu alternatif.",
+    "delta": -2,
+    "scene": "onboard",
+    "score": -1
+  },
+  {
+    "key": "managerCheck",
+    "line": "@managerCheck",
+    "reply": "",
+    "delta": 0,
+    "actor": 0,
+    "lines": [
+      "Saya dengar ada dua prioritas yang bentrok. Apa dasar keputusanmu?"
+    ],
+    "picks": ["impact", "assume", "verify"]
+  },
+  {
+    "key": "impact",
+    "line": "Saya bandingkan dampak keterlambatan dengan biaya tambahan.",
+    "reply": "Itu yang saya butuhkan. Tulis dua angka itu di catatan pengajuan.",
+    "delta": 2,
+    "scene": "managerCheck",
+    "score": 1
+  },
+  {
+    "key": "assume",
+    "line": "Saya ikuti saja tim yang paling sering menagih.",
+    "reply": "Frekuensi pesan bukan ukuran urgensi. Periksa dampaknya ke pekerjaan.",
+    "delta": -2,
+    "scene": "managerCheck",
+    "score": -1
+  },
+  {
+    "key": "verify",
+    "line": "Saya konfirmasi ulang kebutuhan dan tenggat dengan pemakai.",
+    "reply": "Baik. Jangan membuat janji sebelum jadwalnya jelas.",
+    "delta": 1,
+    "scene": "managerCheck",
+    "score": 1
+  },
+  {
+    "key": "due",
+    "line": "@due",
+    "reply": "",
+    "delta": 0,
+    "actor": 5,
+    "lines": [
+      "Gue lihat tenggatnya mepet. Lo udah kasih kabar ke tim pemakai?",
+      "PR ini masih terbuka. Gimana kalau tim pemakai keburu bikin jadwal sendiri?"
+    ],
+    "picks": ["honest", "silent", "tradeoff"]
+  },
+  {
+    "key": "honest",
+    "line": "Aku jelaskan tahap terakhir dan apa yang masih belum pasti.",
+    "reply": "Sip. Lebih enak dengar kabar jujur daripada nunggu tanpa kepastian.",
+    "delta": 2,
+    "scene": "due",
+    "score": 1
+  },
+  {
+    "key": "silent",
+    "line": "Aku tunggu sampai ditanya lagi aja.",
+    "reply": "Waduh, mereka juga perlu waktu buat nyiapin rencana cadangan.",
+    "delta": -2,
+    "scene": "due",
+    "score": -1
+  },
+  {
+    "key": "tradeoff",
+    "line": "Mas, bantu aku bahas risiko biaya dengan atasan.",
+    "reply": "Oke, gue teruskan ke Pak Bambang. Siapkan dua opsi, ya.",
+    "delta": 0,
+    "scene": "due",
+    "next": "managerCheck"
+  },
+  {
+    "key": "dock",
+    "line": "@dock",
+    "reply": "",
+    "delta": 0,
+    "actor": 4,
+    "lines": [
+      "Ada PO yang sudah disetujui. Aku perlu atur ruang bongkar. Bagaimana kalau dua kiriman tiba bersamaan?",
+      "Rak penerimaan mulai penuh. Kita bisa atur urutan kedatangan sebelum truknya berangkat?"
+    ],
+    "picks": ["slots", "crowd", "checkpo"]
+  },
+  {
+    "key": "slots",
+    "line": "Aku minta Logistik menyusun giliran berdasarkan ETA.",
+    "reply": "Sip, jangan lupa kapasitas tiap truk beda.",
+    "delta": 2,
+    "scene": "dock",
+    "next": "truck"
+  },
+  {
+    "key": "crowd",
+    "line": "Biarkan saja antre di depan pintu.",
+    "reply": "Jalur karyawan bisa tertutup. Aku butuh jadwal yang lebih jelas.",
+    "delta": -2,
+    "scene": "dock",
+    "score": -1
+  },
+  {
+    "key": "checkpo",
+    "line": "Aku cocokkan dulu tanggal di PO dengan konfirmasi vendor.",
+    "reply": "Pas. Kalau berbeda, kasih tahu aku sebelum tim ditugaskan.",
+    "delta": 1,
+    "scene": "dock",
+    "score": 1
+  },
+  {
+    "key": "truck",
+    "line": "@truck",
+    "reply": "",
+    "delta": 0,
+    "actor": 8,
+    "lines": [
+      "Agus minta giliran bongkar. Kiriman kecil datang lebih dulu, tapi produksi menunggu komponen. Mana dulu?"
+    ],
+    "picks": ["line", "fifo", "leadtruck"]
+  },
+  {
+    "key": "line",
+    "line": "Cek risiko lini berhenti, lalu beri semua sopir jam bongkar.",
+    "reply": "Agus: Oke, ada dasar prioritas dan sopir nggak perlu menebak.",
+    "delta": 2,
+    "scene": "truck",
+    "score": 1
+  },
+  {
+    "key": "fifo",
+    "line": "Ikuti urutan datang tanpa mengecek kebutuhan produksi.",
+    "reply": "Agus: Urut memang mudah, tapi produksi bisa terganggu. Kita perlu cek dampaknya.",
+    "delta": -1,
+    "scene": "truck",
+    "score": -1
+  },
+  {
+    "key": "leadtruck",
+    "line": "Kalau jadwal tetap bentrok, minta keputusan atasan.",
+    "reply": "Agus: Aku teruskan ke Pak Bambang.",
+    "delta": 0,
+    "scene": "truck",
+    "next": "managerCheck"
+  },
+  {
+    "key": "revise",
+    "line": "@revise",
+    "reply": "",
+    "delta": 0,
+    "actor": 0,
+    "lines": [
+      "Saya lihat permintaan ini ditolak. Mau mulai revisinya dari mana?"
+    ],
+    "picks": ["reason", "resend", "mentor"]
+  },
+  {
+    "key": "reason",
+    "line": "Saya baca catatannya dan cek ulang dengan pemohon.",
+    "reply": "Ya, pastikan alasan penolakan terjawab sebelum diajukan lagi.",
+    "delta": 2,
+    "scene": "revise",
+    "score": 1
+  },
+  {
+    "key": "resend",
+    "line": "Saya ajukan ulang tanpa perubahan.",
+    "reply": "Masalah yang sama akan muncul lagi. Baca catatannya dulu.",
+    "delta": -2,
+    "scene": "revise",
+    "score": -1
+  },
+  {
+    "key": "mentor",
+    "line": "Saya minta Dimas bantu meninjau prioritasnya.",
+    "reply": "Baik, saya minta dia menghubungimu.",
+    "delta": 0,
+    "scene": "revise",
+    "next": "reviewRejection"
+  },
+  {
+    "key": "reviewRejection",
+    "line": "@reviewRejection",
+    "reply": "",
+    "delta": 0,
+    "actor": 5,
+    "lines": ["Pak Bambang bilang PR ini ditolak. Mau kita cek kebutuhan tim dulu atau hitung ulang biayanya?"],
+    "picks": ["reviewNeed", "reviewCost"]
+  },
+  {
+    "key": "reviewNeed",
+    "line": "Aku cek dulu jumlah minimum yang dibutuhkan tim.",
+    "reply": "Sip. Minta mereka pisahkan yang wajib ada sekarang dan yang bisa menyusul. Lampirkan daftarnya waktu revisi.",
+    "delta": 1,
+    "scene": "reviewRejection"
+  },
+  {
+    "key": "reviewCost",
+    "line": "Mas, bantu cek rincian biayanya, ya.",
+    "reply": "Sini, kita cocokkan harga satuan, pajak, dan ongkir dengan batas anggarannya dulu.",
+    "delta": 1,
+    "scene": "reviewRejection"
+  },
+  {
+    "key": "coffee",
+    "line": "@coffee",
+    "reply": "",
+    "delta": 0,
+    "actor": 5,
+    "lines": [
+      "Gue lagi latihan bikin kopi sendiri. Tadi rasanya kayak toner printer. Berani coba?",
+      "Kopi percobaan gue masih terlalu pahit. Ada ide buat nyelametin satu teko?"
+    ],
+    "picks": ["taste", "milk", "pass"]
+  },
+  {
+    "key": "taste",
+    "line": "Aku coba sedikit. Kalau selamat, besok bikin lagi.",
+    "reply": "Hahaha, akhirnya ada relawan. Gue catat lo di tim pencicip.",
+    "delta": 2,
+    "scene": "coffee"
+  },
+  {
+    "key": "milk",
+    "line": "Coba tambah susu. Aku ikut kalau sudah lebih aman.",
+    "reply": "Nah, masuk akal. Besok gue bawa susu.",
+    "delta": 1,
+    "scene": "coffee"
+  },
+  {
+    "key": "pass",
+    "line": "Aku tim teh. Tapi makasih sudah nawarin.",
+    "reply": "Aman, satu orang lagi berhasil menghindari eksperimen gue.",
+    "delta": 0,
+    "scene": "coffee"
+  },
+  {
+    "key": "coffeeAgain",
+    "line": "@coffeeAgain",
+    "reply": "",
+    "delta": 0,
+    "actor": 5,
+    "lines": [
+      "Masih ingat kopi rasa toner? Kali ini gue bawa susu. Butuh penilaian jujur dari tim pencicip."
+    ],
+    "picks": ["scorecoffee", "teatime"]
+  },
+  {
+    "key": "scorecoffee",
+    "line": "Tujuh dari sepuluh. Dua poin bonus buat keberanian.",
+    "reply": "Wah, naik kelas! Gue simpan resepnya. Minggu depan nyobain yang dingin.",
+    "delta": 2,
+    "scene": "coffeeAgain"
+  },
+  {
+    "key": "teatime",
+    "line": "Gantian besok aku yang bikin teh.",
+    "reply": "Deal. Giliran gue jadi kelinci percobaan.",
+    "delta": 2,
+    "scene": "coffeeAgain"
+  },
+  {
+    "key": "photo",
+    "line": "@photo",
+    "reply": "",
+    "delta": 0,
+    "actor": 3,
+    "lines": [
+      "Aku lagi belajar foto. Mau bikin album kecil tentang benda paling khas di kantor. Pilih satu, dong."
+    ],
+    "picks": ["stamp", "mug", "laterpic"]
+  },
+  {
+    "key": "stamp",
+    "line": "Stempel PO yang suka hilang itu.",
+    "reply": "Kalau ketemu, langsung aku foto sebelum hilang lagi!",
+    "delta": 2,
+    "scene": "photo"
+  },
+  {
+    "key": "mug",
+    "line": "Cangkir Dimas. Ada sejarah panjang di situ.",
+    "reply": "Setuju. Aku minta izin Dimas dulu, ya.",
+    "delta": 2,
+    "scene": "photo"
+  },
+  {
+    "key": "laterpic",
+    "line": "Aku lagi kejar tenggat. Nanti aku pikirkan.",
+    "reply": "Santai, aku masih cari ide juga.",
+    "delta": 0,
+    "scene": "photo"
+  },
+  {
+    "key": "album",
+    "line": "@album",
+    "reply": "",
+    "delta": 0,
+    "actor": 3,
+    "lines": [
+      "Album kantor yang dulu kita bahas sudah ada judul sementara, “Di Balik Meja”. Ada ide lain?"
+    ],
+    "picks": ["albumfun", "albumcalm"]
+  },
+  {
+    "key": "albumfun",
+    "line": "Bagaimana kalau “Dicari Sejak Senin”?",
+    "reply": "Hahaha, cocok sekali buat foto stempel. Aku simpan idenya.",
+    "delta": 2,
+    "scene": "album"
+  },
+  {
+    "key": "albumcalm",
+    "line": "Aku suka judul awal. Kesannya hangat.",
+    "reply": "Makasih. Aku jadi lebih yakin buat tunjukin ke tim.",
+    "delta": 2,
+    "scene": "album"
+  },
+  {
+    "key": "group",
+    "line": "@group",
+    "reply": "",
+    "delta": 0,
+    "actor": 7,
+    "lines": [
+      "Rani: Tebak, ada berapa file bernama FINAL di folder penawaran?",
+      "Rani: Ada yang punya kiat biar kita nggak bikin file FINAL_revisi_fix_lagi?"
+    ],
+    "picks": ["revision", "joke"]
+  },
+  {
+    "key": "revision",
+    "line": "Pakai tanggal dan nomor revisi. Kata FINAL pensiun dulu.",
+    "reply": "Rani: Sepakat. Dimas baru saja mengajukan FINAL_beneran.",
+    "delta": 1,
+    "scene": "group"
+  },
+  {
+    "key": "joke",
+    "line": "Satu untuk setiap tahap penyangkalan.",
+    "reply": "Dimas: Gue merasa disindir. Rani: Bagus, berarti pesannya sampai 😄",
+    "delta": 1,
+    "scene": "group"
+  },
+  {
+    "key": "dispatch",
+    "line": "@dispatch",
+    "reply": "",
+    "delta": 0,
+    "actor": -1,
+    "lines": [
+      "PO sudah kami terima. Kalau kendaraan kami tertahan, siapa yang perlu dihubungi?",
+      "Kami sedang menyiapkan pengiriman. Boleh konfirmasi prosedur masuk gudangnya?"
+    ],
+    "picks": ["dockteam", "docknotify", "dockskip"]
+  },
+  {
+    "key": "dockteam",
+    "line": "Saya koordinasikan jam bongkar dengan Logistik.",
+    "reply": "Baik. Kami tunggu konfirmasi jam masuk sebelum truk berangkat.",
+    "delta": 1,
+    "scene": "dispatch",
+    "next": "truck"
+  },
+  {
+    "key": "docknotify",
+    "line": "Kabari saya dulu. Saya teruskan ke gudang beserta nomor PO.",
+    "reply": "Siap. Nomor pesanan dan perkiraan kedatangan akan kami sertakan.",
+    "delta": 1,
+    "scene": "dispatch",
+    "score": 1
+  },
+  {
+    "key": "dockskip",
+    "line": "Langsung masuk saja tanpa memberi kabar.",
+    "reply": "Kami tetap perlu izin masuk. Sebaiknya gudang tahu lebih dulu.",
+    "delta": -2,
+    "scene": "dispatch",
+    "score": -1
+  }
+]

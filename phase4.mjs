@@ -21,14 +21,18 @@ const reconciled = () => {
     world.quotes.find((q) => q.quotation_number === "Q-0-1").total_amount,
   );
 };
+const month = process.env.PO_MONTH === "yes";
 const browser = await chromium.launch({ channel: "chrome" });
 const p = await browser.newPage({ viewport: { width: 1366, height: 768 } });
-p.setDefaultTimeout(4500);
+p.setDefaultTimeout(month ? 20000 : 4500);
 p.on("pageerror", (e) => errors.push(e.message));
 p.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
 p.on("response", async (r) => {
+  if (month && r.status() === 201 && r.url().endsWith("/saves")) {
+    console.log("Test save", (await r.json()).data.id);
+  }
   if (r.ok() && r.url().endsWith("/simulation")) {
     try {
       world = (await r.json()).data;
@@ -40,14 +44,17 @@ p.on("response", async (r) => {
 });
 p.on("pageerror", (e) => console.log(e.message));
 p.setDefaultNavigationTimeout(30000);
-await p.goto((process.env.PO_TEST_URL ?? "http://localhost:5173")+"/play");
+await p.goto((process.env.PO_TEST_URL ?? "http://localhost:5173") + "/play");
 await p.waitForTimeout(800);
 const shot = async (name) => {
   await p.waitForTimeout(350);
   await p.screenshot({ path: "screens/" + name + ".png" });
 };
 const click = async (text) =>
-  p.getByText(text, { exact: true }).first().click({ timeout: 7500 });
+  p
+    .getByText(text, { exact: true })
+    .first()
+    .click({ timeout: month ? 20000 : 7500 });
 try {
   await click("New Game");
   await click("Play as Guest");
@@ -64,10 +71,8 @@ try {
   await click("Open PR-1001 in ProcureERP");
   await click("Negotiate · Q-0-1");
   await click("Start negotiation");
-  await p
-    .getByPlaceholder("Bisa Rp11 juta per unit?")
-    .fill("Rp11 juta per unit");
-  await click("Review message");
+  await p.getByLabel("Unit offer").selectOption("11000000");
+  await click("Preview");
   await click("Send offer");
   await p
     .getByText("Accept terms", { exact: true })
@@ -117,6 +122,10 @@ try {
   reconciled();
   assert.equal(world.usage.requests, 0);
   console.log("Restored negotiated PO and delivery decision");
+  if (month) {
+    await click("Close");
+    await (await import("./scripts/month.mjs")).runMonth(p, () => world);
+  }
   assert.deepEqual(errors, []);
 } catch (e) {
   await shot("p4-error");

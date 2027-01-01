@@ -2,8 +2,15 @@ import { useState } from "react";
 import { Dialog, Search, Select, Empty } from "../components/ui";
 import { useGame, editGame, openApp, objective, notify } from "../game/store";
 import { priorities, type Email } from "../game/model";
-import { rp } from "../game/data";
+import { online } from "../api/client";
+import { message, respond, matchChoice, canPromise } from "../game/choices";
+import { pendingStory, decisions } from "../game/stories";
+import { availableLinks } from "../game/network";
+import { Coordination } from "./Coordination";
+import { contacts, clock, rp } from "../game/data";
 export default function Mail() {
+  const game = useGame((g) => g);
+  const separator = "\n\n— Pesan diteruskan —\n";
   const mails = useGame((g) => g.emails),
     requests = useGame((g) => g.requests),
     step = useGame((g) => g.step);
@@ -17,6 +24,9 @@ export default function Mail() {
     [preview, view] = useState(false);
   const mail = mails.find((m) => m.id === id),
     pr = mail?.pr === undefined ? null : requests[mail.pr];
+  const partner = contacts.findIndex(
+    (c) => c.name === (mail?.from === "Me" ? mail.to : mail?.from),
+  );
   const list = mails.filter(
     (m) =>
       (folder === "Starred" ? m.star : m.folder === folder) &&
@@ -53,12 +63,66 @@ export default function Mail() {
       read: true,
       star: false,
       subject: kind ? kind + mail!.subject : "",
-      body: kind === "Fwd: " ? mail!.body : "",
+      body: kind === "Fwd: " ? separator + mail!.body : "",
       pr: kind ? mail?.pr : undefined,
     });
   }
+  const to = contacts.findIndex((c) => c.name === draft?.to);
+  const request = draft?.pr === undefined ? undefined : requests[draft.pr];
+  const selectedLine = draft?.body.split(separator)[0] ?? "";
+  const quoted = draft?.body.slice(selectedLine.length) ?? "";
+  const story =
+    to >= 0 && request ? pendingStory(game, to, request.id) : undefined;
+  const templates =
+    request?.status === "Completed"
+      ? ["close", "lessons", "thanks"]
+      : [
+          ...(story?.topic ? decisions(story, game).map((v) => v.key) : []),
+          ...(request && to >= 0
+            ? availableLinks(game, to, request)
+                .slice(0, 2)
+                .map((c) => c.key)
+            : []),
+          "mail",
+          "help",
+          ...(request
+            ? [
+                "spec",
+                "hold",
+                ...(to >= 0 && to < 9
+                  ? [
+                      ...(canPromise(game, to, request) ? ["promise"] : []),
+                      "update",
+                    ]
+                  : []),
+              ]
+            : ["thanks"]),
+        ];
   function store(folder: string) {
     editGame((g) => {
+      if (folder === "Sent" && !online && to >= 0) {
+        const answer = respond(g, to, selectedLine);
+        if (answer)
+          g.messages.push(
+            {
+              contact: to,
+              key: matchChoice(selectedLine)?.key,
+              topic: request?.id,
+              day: g.day,
+              mine: true,
+              read: true,
+              time: clock(g.minute),
+              body: selectedLine,
+            },
+            {
+              contact: to,
+              mine: false,
+              read: false,
+              time: clock(g.minute),
+              body: answer,
+            },
+          );
+      }
       g.emails = [
         { ...draft!, folder },
         ...g.emails.filter((v) => v.id !== draft!.id),
@@ -140,9 +204,17 @@ export default function Mail() {
                 {mail.from} → {mail.to}
               </b>
               <p className="whitespace-pre-line">{mail.body}</p>
+              {pr && <Coordination request={pr} />}
               {pr && (
                 <div className="row">
                   <button onClick={() => view(true)}>▤ {pr.id}.pdf</button>
+                  {partner >= 0 && (
+                    <button
+                      onClick={() => openApp("OfficeChat", partner, pr.id)}
+                    >
+                      Bahas dengan {contacts[partner].name}
+                    </button>
+                  )}
                   <button
                     className={step === 2 ? "target" : "green"}
                     onClick={() => openApp("ProcureERP", mail.pr)}
@@ -152,11 +224,15 @@ export default function Mail() {
                 </div>
               )}
               <div className="row">
-                {["Reply", "Forward"].map((v, i) => (
-                  <button key={v} onClick={() => compose(i ? "Fwd: " : "Re: ")}>
-                    {v}
-                  </button>
-                ))}
+                {mail.from !== "Me" &&
+                  ["Reply", "Forward"].map((v, i) => (
+                    <button
+                      key={v}
+                      onClick={() => compose(i ? "Fwd: " : "Re: ")}
+                    >
+                      {v}
+                    </button>
+                  ))}
                 <button onClick={() => update(mail, { read: !mail.read })}>
                   Mark {mail.read ? "unread" : "read"}
                 </button>
@@ -194,26 +270,80 @@ export default function Mail() {
               store("Sent");
             }}
           >
-            <input
-              required
-              placeholder="To"
-              value={draft.to}
-              onChange={(e) => set({ ...draft, to: e.target.value })}
-            />
-            <input
-              required
-              placeholder="Subject"
-              value={draft.subject}
-              onChange={(e) => set({ ...draft, subject: e.target.value })}
-            />
-            <textarea
-              required
-              rows={7}
-              placeholder="Message"
-              value={draft.body}
-              onChange={(e) => set({ ...draft, body: e.target.value })}
-            />
-            <button className="green">Send</button>
+            {draft.action === "reply" ? (
+              <b>Kepada {draft.to}</b>
+            ) : (
+              <select
+                required
+                aria-label="Kepada"
+                value={draft.to}
+                onChange={(e) =>
+                  set({ ...draft, to: e.target.value, body: quoted })
+                }
+              >
+                <option value="">Pilih penerima</option>
+                {contacts.map((c, i) => (
+                  <option key={i} value={c.name}>
+                    {c.name} · {c.department}
+                  </option>
+                ))}
+              </select>
+            )}
+            {draft.subject.startsWith("Re: ") ||
+            draft.subject.startsWith("Fwd: ") ? (
+              <b>{draft.subject}</b>
+            ) : (
+              <select
+                required
+                aria-label="Subjek"
+                value={draft.subject}
+                onChange={(e) => {
+                  const subject = e.target.value;
+                  set({ ...draft, subject, body: "" });
+                }}
+              >
+                <option value="">Pilih subjek</option>
+                {[
+                  "Koordinasi pengadaan",
+                  "Permintaan bantuan",
+                  "Tindak lanjut dokumen",
+                  draft.subject,
+                ]
+                  .filter((v, i, a) => v && a.indexOf(v) === i)
+                  .map((v) => (
+                    <option key={v}>{v}</option>
+                  ))}
+              </select>
+            )}
+            {story?.topic && <p>{story.body}</p>}
+            <b>Pilih isi email</b>
+            {templates.map((k) => {
+              const line = message(k, request);
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  className={selectedLine === line ? "green" : ""}
+                  onClick={() => set({ ...draft, body: line + quoted })}
+                >
+                  {line}
+                </button>
+              );
+            })}
+            {draft.body && <p className="whitespace-pre-line">{draft.body}</p>}
+            <button
+              className="green"
+              disabled={
+                !draft.to ||
+                !selectedLine ||
+                !draft.subject ||
+                Boolean(
+                  !templates.some((k) => message(k, request) === selectedLine),
+                )
+              }
+            >
+              Send
+            </button>
             <button type="button" onClick={() => store("Drafts")}>
               Save draft
             </button>

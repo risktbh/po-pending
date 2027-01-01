@@ -33,7 +33,7 @@ const shot = async (name) => {
   };
   await p.screenshot({
     path: labels[name]
-      ? "docs/screenshots/" + labels[name] + ".png"
+      ? (process.env.PO_TEST_SHOTS ?? "docs/screenshots/") + labels[name] + ".png"
       : "screens/" + name + ".png",
   });
 };

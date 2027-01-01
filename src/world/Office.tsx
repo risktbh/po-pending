@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Map, Notebook, Settings, LogOut, LocateFixed } from "lucide-react";
 import { useGame, useStore, save, home, toggleSound } from "../game/store";
-import { clock, rp } from "../game/data";
+import { clock, rp, contacts } from "../game/data";
 import { useSim } from "../api/simulation";
 import { simAction } from "../api/sync";
 import {
@@ -17,6 +17,18 @@ import { things, maps, portal, xy, dir, type Thing } from "./nav";
 import { actor, asset } from "./art";
 import { sound, ambience } from "./sound";
 import "./world.css";
+import { conversation } from "../game/conversation";
+import {
+  referrals,
+  destination,
+  relevant,
+  requestFor,
+  introduction,
+  coordination,
+} from "../game/network";
+import { choice } from "../game/choices";
+import { personal } from "../game/personal";
+import { activeStory, pendingStory, decisions } from "../game/stories";
 const snapshot = () => useSim.getState().data!.office;
 function close() {
   setOffice({ panel: "", message: "" });
@@ -706,19 +718,17 @@ function World() {
                   {data.npcs.find((n) => n.code === code && code < 9)?.mood ||
                     m.name}
                 </b>
-                <p>
-                  {code === 5
-                    ? "Meja lo di sebelah gue. Nyalain komputer, cek email. Jangan kaget kalau semuanya urgent."
-                    : code === 0
-                      ? "Ada PO yang perlu saya review? Kalau lagi rapat, titip dulu di OfficeChat."
-                      : code === 4
-                        ? "Cek jumlah dan kode barang sebelum tanda tangan."
-                        : code === 3
-                          ? "Ada kabar promosi? Lencana barumu bisa diambil di sini."
-                          : s.Weather.includes("RAIN")
-                            ? "Untung berangkat pagi. Sudirman sudah hujan deras."
-                            : "Pagi! Jangan lupa cek pengumuman tim, ya."}
-                </p>
+                <NpcTalk
+                  key={code}
+                  code={code!}
+                  name={npc.Label}
+                  lunch={npc.Status === "LUNCH"}
+                  disabled={
+                    busy ||
+                    !s.In ||
+                    !["AVAILABLE", "LUNCH"].includes(npc.Status)
+                  }
+                />
                 {code === 0 &&
                   o.pending.map((p) => (
                     <button
@@ -754,35 +764,6 @@ function World() {
                     Siap, Mas Dimas
                   </button>
                 )}
-                {["Ngobrol", "Minta arahan", "Tawarkan bantuan"].map((a, i) => (
-                  <button
-                    key={a}
-                    disabled={
-                      busy ||
-                      !s.In ||
-                      !["AVAILABLE", "LUNCH"].includes(npc.Status)
-                    }
-                    onClick={() =>
-                      action(
-                        "world/npcs/" + code + "/interact",
-                        { Action: a },
-                        () => {
-                          close();
-                          pose("talk");
-                          setOffice({
-                            message: [
-                              snapshot().state.Last,
-                              "Cek tenggat dan validitas penawaran dulu.",
-                              "Bantu siapkan dokumen di printer, ya.",
-                            ][i],
-                          });
-                        },
-                      )
-                    }
-                  >
-                    {a} · 5 menit
-                  </button>
-                ))}
               </>
             ) : ["coffee", "fridge", "water", "cafe", "cash", "stall"].includes(
                 k,
@@ -921,6 +902,241 @@ function stick(e: React.PointerEvent<HTMLDivElement>) {
       Math.round(Math.cos(r - Math.PI / 4)),
       Math.round(Math.sin(r - Math.PI / 4)),
     ),
+  );
+}
+
+export function NpcTalk({
+  code,
+  name,
+  lunch,
+  disabled,
+}: {
+  code: number;
+  name: string;
+  lunch: boolean;
+  disabled: boolean;
+}) {
+  const game = useGame((g) => g);
+  const [turns, setTurns] = useState<{ question: string; answer: string }[]>(
+    [],
+  );
+  const saved = useSim((s) => s.data?.office.state.Conversations?.[code]);
+  const visit = useSim((s) => s.data?.office.state.Personal?.[code]);
+  const social =
+    visit?.Day === game.day ? undefined : personal(code, visit?.Stage ?? 0);
+  const [selected, selectRequest] = useState("");
+  const available = code < 9 ? relevant(game, code) : game.requests;
+  const pending = code < 9 ? pendingStory(game, code) : undefined;
+  const colleague = useSim((s) =>
+    code < 9 ? s.data?.npcs.find((n) => n.code === code) : undefined,
+  );
+  const lastChat =
+    code < 9
+      ? game.messages
+          .slice()
+          .reverse()
+          .find((m) => m.contact === code && /\bPR-\d+\b/.test(m.body))?.body
+      : undefined;
+  const request =
+    available.find((r) => r.id === selected) ??
+    available.find((r) => r.id === pending?.topic) ??
+    requestFor(saved ?? "", available) ??
+    requestFor(lastChat ?? "", available) ??
+    available.find((r) => code === 0 && r.status === "Pending Approval") ??
+    available.find((r) => !["Completed", "Rejected"].includes(r.status)) ??
+    available[0];
+  const context =
+    request && code < 9 ? introduction(game, code, request) : undefined;
+  const story = code < 9 ? activeStory(game, code, request?.id) : undefined;
+  const records = request
+    ? coordination(game.messages, request).filter((row) => row.source === name)
+    : [];
+  const answer = choice("answer" + Math.min(9, code));
+  const { greeting, topics } = conversation(code, game, lunch, request);
+  const remembered = topics.find(([opening]) => opening[0] === saved);
+  const next = topics.flatMap(([opening, followUp]) => {
+    if (turns.some((t) => t.question === followUp[0])) return [];
+    if (saved === opening[0] || turns.some((t) => t.question === opening[0]))
+      return [followUp];
+    return [opening];
+  });
+  return (
+    <>
+      <div aria-live="polite">
+        {story && (
+          <p>
+            <b>{name}</b> · {story.body}
+          </p>
+        )}
+        {!story && !turns.length && (
+          <p>
+            {remembered
+              ? "Tadi kita bahas ini, kan? " + remembered[0][1]
+              : colleague &&
+                  (colleague.trust < 48 || colleague.mood === "Impatient")
+                ? "Aku sedang banyak pikiran. Kita bahas yang paling mendesak dulu, ya."
+                : colleague && colleague.trust >= 60
+                  ? "Senang ketemu lagi! " + greeting
+                  : greeting}
+          </p>
+        )}
+        {context && (
+          <p>
+            <b>OfficeChat</b> · {context}
+          </p>
+        )}
+        {records.map((row) => (
+          <p key={row.contact}>
+            {row.result ? (
+              <>
+                <b>{contacts[row.contact].name} sudah menjawab.</b> {row.result}
+              </>
+            ) : (
+              <>
+                Aku sudah hubungi {contacts[row.contact].name}. Ada pesan buat
+                kamu di OfficeChat.
+              </>
+            )}
+          </p>
+        ))}
+        {turns.slice(-2).map(({ question, answer }) => (
+          <div key={question}>
+            <p>
+              <b>Kamu</b> · {question}
+            </p>
+            <p>
+              <b>{name}</b> · {answer}
+            </p>
+          </div>
+        ))}
+      </div>
+      {request && (
+        <select
+          aria-label="Permintaan yang dibahas"
+          value={request.id}
+          onChange={(e) => {
+            selectRequest(e.target.value);
+            setTurns([]);
+          }}
+        >
+          {available.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.id} · {r.item}
+            </option>
+          ))}
+        </select>
+      )}
+      {decisions(story, game).map(({ key, body }) => (
+        <button
+          key={key}
+          disabled={disabled}
+          onClick={() =>
+            action(
+              "world/npcs/" + code + "/interact",
+              { Action: choice(key).line, Order: story?.topic ?? "" },
+              () => {
+                pose("talk");
+                setTurns([
+                  ...turns,
+                  { question: body, answer: snapshot().state.Last },
+                ]);
+              },
+            )
+          }
+        >
+          {body} · 5 menit
+        </button>
+      ))}
+      {context && request && (
+        <button
+          disabled={disabled}
+          onClick={() =>
+            action(
+              "world/npcs/" + code + "/interact",
+              { Action: answer.line, Order: request.id },
+              () => {
+                pose("talk");
+                setTurns([
+                  ...turns,
+                  { question: answer.line, answer: snapshot().state.Last },
+                ]);
+              },
+            )
+          }
+        >
+          {answer.line} · 5 menit
+        </button>
+      )}
+      {social && (
+        <button
+          disabled={disabled}
+          onClick={() =>
+            action(
+              "world/npcs/" + code + "/interact",
+              { Action: "personal", Index: visit?.Stage ?? 0 },
+              () => {
+                pose("talk");
+                setTurns([...turns, social]);
+              },
+            )
+          }
+        >
+          {social.question} · 5 menit
+        </button>
+      )}
+      {next.map(([question, answer]) => (
+        <button
+          key={question}
+          disabled={disabled}
+          onClick={() =>
+            action(
+              "world/npcs/" + code + "/interact",
+              { Action: question },
+              () => {
+                pose("talk");
+                setTurns([...turns, { question, answer }]);
+              },
+            )
+          }
+        >
+          {question} · 5 menit
+        </button>
+      ))}
+      {request &&
+        referrals(code, request, true)
+          .filter(
+            (link) =>
+              !records.some(
+                (row) => row.contact === destination(link.target!, request),
+              ),
+          )
+          .slice(0, Math.max(1, 5 - next.length - (context ? 1 : 0)))
+          .map((link) => {
+            const question = link.line + " · " + request.id;
+            if (turns.some((t) => t.question === question)) return null;
+            return (
+              <button
+                key={link.key}
+                disabled={disabled}
+                onClick={() =>
+                  action(
+                    "world/npcs/" + code + "/interact",
+                    { Action: link.line, Order: request.id },
+                    () => {
+                      pose("talk");
+                      setTurns([
+                        ...turns,
+                        { question, answer: snapshot().state.Last },
+                      ]);
+                    },
+                  )
+                }
+              >
+                {link.line} · 5 menit
+              </button>
+            );
+          })}
+    </>
   );
 }
 

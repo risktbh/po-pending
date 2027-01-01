@@ -1,3 +1,4 @@
+import { officePhaser } from "./scripts/office-phaser";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
@@ -39,5 +40,5 @@ export default defineConfig({
     },
   },
   css: { postcss: { plugins: [] } },
-  plugins: [react(), tailwind()],
+  plugins: [react(), tailwind(), officePhaser],
 });

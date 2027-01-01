@@ -129,6 +129,9 @@ export interface Email {
   folder: string;
 }
 export interface ChatMessage {
+  key?: string;
+  topic?: string;
+  day?: number;
   contact: number;
   mine: boolean;
   body: string;
@@ -189,6 +192,22 @@ export interface Notification {
   time: string;
 }
 export interface GameState extends GameTime {
+  teamDecisions?: {
+    day: number;
+    topic: string;
+    key: string;
+    score: number;
+    contact?: number;
+  }[];
+  dialogue?: Record<
+    number,
+    {
+      trust: number;
+      gain: number;
+      promises: Record<string, number>;
+      upsetDay?: number;
+    }
+  >;
   player: Player;
   windows: DesktopWindow[];
   positions: Partial<Record<AppId, Point>>;

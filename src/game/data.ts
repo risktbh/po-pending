@@ -413,19 +413,28 @@ export function fresh(player: Player): GameState {
         (r.priority === "Urgent" ? "URGENT! " : "") + "Pengadaan " + r.item,
       body:
         "Selamat pagi,\n\n" +
+        r.id +
+        " · " +
+        r.item +
+        "\n\n" +
         items[i][6] +
         "\nBudget maksimal " +
         rp(r.budget) +
         ".\n\nTerima kasih,\n" +
         staff[r.employee].name,
     })),
-    messages: contacts.map((c, i) => ({
-      contact: i,
-      body: c.message,
-      time: "08:00",
-      mine: false,
-      read: ![0, 2, 5].includes(i),
-    })),
+    messages: contacts.map((c, i) => {
+      const request = i === 2 ? requests[0] : undefined;
+      return {
+        contact: i,
+        body: request
+          ? `Aku baru kirim email soal ${request.id}. Laptopnya bisa sampai Jumat? Aku masih perlu waktu buat instalasi.`
+          : c.message,
+        time: "08:00",
+        mine: false,
+        read: ![0, 2, 5].includes(i),
+      };
+    }),
     events: [
       "09:30 · Meeting " + suppliers[0].name,
       "13:00 · Approval Pak Bambang",

@@ -96,7 +96,7 @@ func (r Repo) cost(t game.Clock, minutes, energy, stress, rep, integrity int, re
 }
 func (r Repo) relate(t game.Clock, code, delta int, kind, entity, summary string, importance int) {
 	n := r.one("select * from npc_states where game_save_id=? and code=?", r.save, code)
-	if kind == "chat" && stamp(t)-num(n, "last_gain") < 60 {
+	if kind == "chat" && delta > 0 && stamp(t)-num(n, "last_gain") < 60 {
 		return
 	}
 	if kind == "chat" && delta > 0 && r.skill(16) {
@@ -123,6 +123,9 @@ func (r Repo) reply(a *API, c *C, t game.Clock, n M, msg string) string {
 		r.c.Counts["meeting"]++
 	}
 	chat := dialogue.Chat{Code: code, Availability: avail, Trust: num(n, "trust"), Mood: n["mood"].(string)}
+	if answer, ok := r.choiceReply(t, code, msg); ok {
+		return answer
+	}
 	check(r.db.Raw("select body as text,mine from chat_messages where game_save_id=? and conversation_id=? order by sequence desc limit 12", r.save, n["id"]).Scan(&chat.History).Error)
 	if dialogue.Gratitude(msg) && avail == "AVAILABLE" {
 		r.relate(t, code, 1, "chat", "", "Menghargai bantuan tim.", 20)

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: po-pending-beta
+    runtime: docker
+    branch: public-beta
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile.beta
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false

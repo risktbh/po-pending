@@ -5,6 +5,7 @@ RUN npm ci
 COPY index.html tsconfig.json vite.config.ts ./
 COPY public public
 COPY src src
+COPY backend/internal/server/choices.json backend/internal/server/choices.json
 COPY scripts scripts
 ENV VITE_DATA_MODE=api VITE_API_BASE_URL=/api/v1 VITE_ENABLE_PWA=true
 RUN npm run build

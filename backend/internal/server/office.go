@@ -73,8 +73,31 @@ func reachable(f string, a, b tile) bool {
 	return false
 }
 
+type personalVisit struct{ Stage, Day int }
+type activeTalk struct {
+	ID, Floor string
+	Position  tile
+	Until     int
+}
+
+func (s officeState) people(t game.Clock) map[string]coworker {
+	out := employees(t)
+	a := s.Talk
+	if a != nil && t.CurrentMinute < a.Until && s.Floor == a.Floor && adjacent(s.tile, a.Position) {
+		if v, ok := out[a.ID]; ok && v.Floor == a.Floor && (v.Status == "AVAILABLE" || v.Status == "LUNCH") {
+			v.tile = a.Position
+			v.Activity = "talk"
+			out[a.ID] = v
+		}
+	}
+	return out
+}
+
 type officeState struct {
+	Talk     *activeTalk
+	Personal map[string]personalVisit
 	tile
+	Conversations                                      map[string]string
 	Floor, Weather, Track, Last, Activity              string
 	Day, Facing, Look                                  int
 	Enabled, In, Out, Joined, Met, Guide, First, Badge bool
@@ -83,6 +106,7 @@ type officeState struct {
 
 func (s *officeState) enter(f string) {
 	m := floors[f]
+	s.Talk = nil
 	s.Floor = f
 	s.tile = tile{m.Spawn[0], m.Spawn[1]}
 	s.Activity = "idle"
@@ -214,9 +238,9 @@ func (r Repo) officeRead(c *C, op string, t game.Clock) any {
 	case "/world/weather":
 		return s.Weather
 	case "/world/npcs":
-		return employees(t)
+		return s.people(t)
 	case "/world/npcs/:id", "/world/npcs/:id/availability":
-		if v, ok := employees(t)[id]; ok {
+		if v, ok := s.people(t)[id]; ok {
 			return v
 		}
 		fail(404, "NO_NPC")
@@ -233,7 +257,7 @@ func (r Repo) officeRead(c *C, op string, t game.Clock) any {
 		}
 		return M{"day": s.Day, "title": meetingName(s.Day), "joined": s.Joined, "completed": s.Met}
 	case "/world":
-		return M{"state": s, "people": employees(t), "menu": menu, "meeting": meetingName(s.Day), "shipments": r.many(shipmentSQL+" order by eta,o.id", r.save), "pending": r.many("select id,pr_number,title from purchase_requests where game_save_id=? and status='Pending Approval' order by code", r.save)}
+		return M{"state": s, "people": s.people(t), "menu": menu, "meeting": meetingName(s.Day), "shipments": r.many(shipmentSQL+" order by eta,o.id", r.save), "pending": r.many("select id,pr_number,title from purchase_requests where game_save_id=? and status='Pending Approval' order by code", r.save)}
 	}
 	return s
 }
@@ -264,6 +288,9 @@ func (r Repo) officeWrite(c *C, op string, t game.Clock) {
 			fail(409, "INVALID_POSITION")
 		}
 		s.tile = p
+		if s.Talk != nil && !adjacent(p, s.Talk.Position) {
+			s.Talk = nil
+		}
 		s.Facing = x.Facing
 		s.Track = x.Track
 	}
@@ -411,7 +438,7 @@ func (r Repo) officeWrite(c *C, op string, t game.Clock) {
 		if a.Reason == "coffee" {
 			r.c.Counts["coffee"]++
 		}
-		if a.Reason == "lunch" && employees(t)["5"].Status == "LUNCH" {
+		if a.Reason == "lunch" && s.people(t)["5"].Status == "LUNCH" {
 			r.relate(t, 5, 1, "chat", "", "Makan siang bersama.", 20)
 		}
 		r.cost(t, a.Minutes, -a.Energy, a.Stress, 0, 0, a.Reason)
@@ -421,15 +448,52 @@ func (r Repo) officeWrite(c *C, op string, t game.Clock) {
 		s.Last = a.Name
 
 	case "/world/npcs/:id/interact":
-		v, ok := employees(t)[id]
+		v, ok := s.people(t)[id]
 		if !ok || v.Floor != s.Floor || !adjacent(s.tile, v.tile) {
 			fail(409, "NPC_MOVED")
 		}
 		if v.Status != "AVAILABLE" && v.Status != "LUNCH" {
 			fail(409, "NOT_AVAILABLE")
 		}
+		s.Talk = &activeTalk{ID: id, Floor: v.Floor, Position: v.tile, Until: t.CurrentMinute + 15}
 		s.Last = "Obrolan dengan " + v.Label
-		if x.Action == "review" {
+		if s.Conversations == nil {
+			s.Conversations = map[string]string{}
+		}
+		if x.Action != "review" && x.Action != "badge" && len(x.Action) < 512 {
+			s.Conversations[id] = x.Action
+		}
+		if entry, ok := dialogueLines[x.Action]; ok && entry.Target != nil {
+			s.Last = r.refer(t, entry, x.Order, v.Label, -1)
+			s.Conversations[id] = x.Action + " · " + x.Order
+		} else if x.Action == "personal" {
+			if s.Personal == nil {
+				s.Personal = map[string]personalVisit{}
+			}
+			p := s.Personal[id]
+			if p.Day == t.CurrentDay || p.Stage >= 2 || x.Index != p.Stage {
+				fail(409, "ALREADY_DONE")
+			}
+			p.Stage++
+			p.Day = t.CurrentDay
+			s.Personal[id] = p
+			s.Last = "Obrolan pribadi dengan " + v.Label
+		} else if ok && entry.Scene != "" && atoi(id) < 9 {
+			body := entry.Line
+			if x.Order != "" {
+				body += " · " + x.Order
+			}
+			s.Last = r.storyReply(t, atoi(id), entry, x.Order)
+			s.Conversations[id] = body
+			r.exchange(t, atoi(id), body, s.Last)
+		} else if ok && atoi(id) < 9 && entry.Key == "answer"+id {
+			if r.count("select count(*) from purchase_requests where game_save_id=? and pr_number=?", r.save, x.Order) == 0 {
+				fail(422, "INVALID_REQUEST")
+			}
+			s.Last = entry.Reply
+			s.Conversations[id] = x.Action + " · " + x.Order
+			r.exchange(t, atoi(id), s.Conversations[id], entry.Reply)
+		} else if x.Action == "review" {
 			if id != "0" || v.Status != "AVAILABLE" {
 				fail(409, "MANAGER_BUSY")
 			}
@@ -446,7 +510,7 @@ func (r Repo) officeWrite(c *C, op string, t game.Clock) {
 			s.Badge = true
 			s.Last = "Lencana promosi diterbitkan HR"
 		}
-		if atoi(id) <= 8 {
+		if atoi(id) <= 8 && dialogueLines[x.Action].Scene == "" {
 			r.relate(t, atoi(id), 1, "chat", x.Action, s.Last, 15)
 		}
 		r.cost(t, 5, 1, -1, 0, 0, "Office chat")

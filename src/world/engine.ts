@@ -665,6 +665,7 @@ export function startWorld(host: HTMLElement, bridge: Bridge) {
       height: host.clientHeight,
     },
     scene: Office,
+    plugins: { default: ["Clock", "InputPlugin"] },
     audio: { noAudio: true },
     // Allow for refresh quantization (e.g. two 144 Hz ticks or one 60 Hz tick).
     fps: { target: 60, limit: settings.quality === "Low" ? 32 : 75 },

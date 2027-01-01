@@ -283,7 +283,8 @@ function write(
     if (p.startsWith("purchase-requests/"))
       await queries.invalidateQueries({ queryKey: [sid, "reports"] });
     await queries.invalidateQueries({ queryKey: [sid, p.split("/")[0]] });
-    if (fetchMessages || next.current_minute === 1020) await poll();
+    if (fetchMessages || p === "clock/next-day" || next.current_minute === 1020)
+      await poll();
     if (
       fetchMessages ||
       /^(tutorial|purchase-requests|clock|conversations)\//.test(p)
@@ -323,10 +324,15 @@ function compareChanges(g: GameState, p: GameState) {
   if (g.requests !== p.requests)
     g.requests.forEach((r, i) => {
       if (r.status !== p.requests[i].status)
-        write("purchase-requests/" + refs.requests[i] + "/review", "POST", {
-          status: r.status,
-          vendor: r.vendor,
-        });
+        write(
+          "purchase-requests/" + refs.requests[i] + "/review",
+          "POST",
+          {
+            status: r.status,
+            vendor: r.vendor,
+          },
+          r.status === "Approved" || r.status === "Rejected",
+        );
     });
   if (g.favorites !== p.favorites)
     refs.suppliers.forEach((id, i) => {
@@ -413,6 +419,7 @@ function compareChanges(g: GameState, p: GameState) {
             to: m.to,
             folder: m.folder,
           },
+          m.folder === "Sent",
         );
         continue;
       }
@@ -782,16 +789,16 @@ export function connect() {
     reset: () => leave(true),
     next: () => write("clock/next-day", "POST", undefined, true),
     end: () => write("clock/end-day", "POST", undefined, true),
-    compare: async (indices: number[]) => {
-      try {
-        await command("saves/" + boot!.id + "/suppliers/compare", "POST", {
-          ids: indices.map((i) => refs.suppliers[i]),
-        });
-        return true;
-      } catch (e) {
-        setCloud({ error: explain(e) });
-        return false;
-      }
+    compare: (indices: number[], onSuccess: () => void) => {
+      if (!boot) return;
+      const sid = boot.id;
+      const ids = indices.map((i) => refs.suppliers[i]);
+      const key = crypto.randomUUID();
+      void task("Comparing suppliers…", async () => {
+        if (boot?.id !== sid) return;
+        await command("saves/" + sid + "/suppliers/compare", "POST", { ids }, undefined, key);
+        if (boot?.id === sid) onSuccess();
+      });
     },
   });
   useStore.subscribe((s, prev) => {
@@ -813,10 +820,25 @@ export function connect() {
       queueMicrotask(syncPause);
   });
   document.addEventListener("visibilitychange", syncPause);
+  window.addEventListener("online", () => {
+    if (blocked && cloud().error.startsWith("Connection lost")) reconnect();
+  });
   void task("Connecting to company network…", async () => {
-    if (!localStorage.getItem("po-has-session")) {
-      await http.get("version");
-      return;
+    const beta = import.meta.env.VITE_PUBLIC_BETA === "true";
+    const hasSession = !!localStorage.getItem("po-has-session");
+    if (beta || !hasSession) {
+      for (let attempt = 0; ; attempt++) {
+        try {
+          await http.get("version", { timeout: 20000 });
+          break;
+        } catch (err) {
+          if (!beta || attempt >= 3 || !axios.isAxiosError(err) ||
+            (err.response && err.response.status < 500)) throw err;
+          setCloud({ busy: "Public Beta · Waking up the server. This can take a minute…" });
+          await new Promise((resolve) => setTimeout(resolve, 1500 * 2 ** attempt));
+        }
+      }
+      if (!hasSession) return;
     }
     try {
       await session(await refresh());

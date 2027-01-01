@@ -1,4 +1,5 @@
 import { CloudDialogs } from "./api/Account";
+import { morningMessages } from "./game/choices";
 import { online } from "./api/client";
 import { remote } from "./api/ports";
 import { useEffect } from "react";
@@ -50,6 +51,16 @@ function Summary() {
           <br />
           Pending tasks ·{" "}
           {g.requests.filter((r) => r.status !== "Completed").length}
+          {!career &&
+            g.teamDecisions
+              ?.filter((d) => d.day === g.day)
+              .map((d) => (
+                <span key={d.topic}>
+                  <br />
+                  Koordinasi {d.topic} · reputasi {d.score > 0 ? "+" : ""}
+                  {d.score}
+                </span>
+              ))}
         </p>
         {career && <CareerPanel data={career} summary />}
         {(!limit || g.day < limit) && (
@@ -60,6 +71,7 @@ function Summary() {
               editGame((g) => {
                 g.day++;
                 g.minute = 480;
+                morningMessages(g);
                 g.stats = { sent: 0, read: 0, reviewed: [] };
                 g.player.energy = 100;
               });

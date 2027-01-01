@@ -1,3 +1,4 @@
+import {officePhaser} from "./office-phaser.ts";
 import { build } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
@@ -10,6 +11,7 @@ const output = await build({
   publicDir: false,
   css: { postcss: { plugins: [] } },
   plugins: [
+    officePhaser,
     {
       name: "sage-only",
       enforce: "pre",

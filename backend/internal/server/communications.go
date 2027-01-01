@@ -38,7 +38,8 @@ func (r Repo) communication(a *API, c *C, op, id string, t game.Clock) {
 			Body string `validate:"required,max=2000"`
 		}
 		a.input(c, &x)
-		r.exec("insert into chat_messages(game_save_id,conversation_id,body,mine,is_read,day,minute) values(?,?,?,true,true,?,?),(?,?,?,false,false,?,?)", sid, id, x.Body, t.CurrentDay, t.CurrentMinute, sid, id, r.reply(a, c, t, conv, x.Body), t.CurrentDay, t.CurrentMinute)
+		answer := r.reply(a, c, t, conv, x.Body)
+		r.exchange(t, num(conv, "code"), x.Body, answer)
 	case "/emails/:id/read", "/emails/:id/star", "/emails/:id/folder":
 		if strings.HasSuffix(op, "folder") {
 			var x struct {
@@ -114,6 +115,16 @@ func (r Repo) communication(a *API, c *C, op, id string, t game.Clock) {
 			r.insert("emails", data)
 		}
 		r.insert("email_recipients", M{"email_id": id, "address": data["recipient"]})
+		if x.Folder == "Sent" {
+			for _, recipient := range r.many("select code from chat_conversations where game_save_id=? and name=? order by code limit 1", sid, data["recipient"]) {
+				code := num(recipient, "code")
+				line, _, _ := strings.Cut(x.Body, "\n\n— Pesan diteruskan —\n")
+				if answer, ok := r.choiceReply(t, code, line); ok {
+					r.exchange(t, code, line, answer)
+					r.notice(t, "OfficeChat", "Chat", answer)
+				}
+			}
+		}
 	default:
 		fail(404, "UNKNOWN_ACTION")
 	}

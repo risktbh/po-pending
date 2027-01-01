@@ -162,6 +162,7 @@ func (a *API) game(c *C, r Repo, path string) Result {
 	r.c.Day = t.CurrentDay
 	r.setup(t)
 	if op == "/clock/next-day" {
+		r.weeklyFeedback(t)
 		r.freshWork(t)
 	}
 	a.deliver(c, r, t)
@@ -202,6 +203,7 @@ func (a *API) game(c *C, r Repo, path string) Result {
 			r.storeOffice(s)
 		}
 	}
+	r.initiative(t)
 	r.progress(t, clockOp)
 	r.persist()
 	r.exec("update game_saves set version=version+1,last_saved_at=now(),updated_at=now() where id=?", r.save)

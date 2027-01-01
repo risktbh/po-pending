@@ -127,4 +127,13 @@ func (r Repo) reviewStatus(t game.Clock, id, statusTo string, vendor int) {
 		r.exec("update supplier_states set successful_orders=successful_orders+1 where game_save_id=? and supplier_id=?", sid, s)
 	}
 	r.exec("update purchase_requests set status=?,vendor=?,history=array_append(history,?::text),updated_at=now() where game_save_id=? and id=?", in.Status, in.Vendor, game.Date(day).Format("2006-01-02")+" · "+in.Status, sid, id)
+	if in.Status == "Approved" || in.Status == "Rejected" {
+		if r.recordCareer("initiative", number+"/"+in.Status, M{"pr": number, "status": in.Status}) {
+			if in.Status == "Approved" {
+				r.prompt(t, "dispatch", number)
+			} else {
+				r.prompt(t, "revise", number)
+			}
+		}
+	}
 }

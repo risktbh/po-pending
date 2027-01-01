@@ -11,8 +11,8 @@ export const remote = {
   tick: () => {},
   next: () => {},
   end: () => {},
-  compare: async (_ids: number[]) => {
+  compare: (_ids: number[], onSuccess: () => void) => {
     void _ids;
-    return true;
+    onSuccess();
   },
 };

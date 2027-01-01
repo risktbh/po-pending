@@ -67,6 +67,6 @@ insert into game_events(game_save_id,scheduled_day,scheduled_minute,event_type,o
  (930,'PURCHASE_REQUEST_CREATED','ProcureERP','Cek permintaan yang mendekati tenggat.',5),
  (990,'END_DAY_WARNING','Notes','Setengah jam lagi pulang. Sudah follow up semua?',5),
  (1020,'WORKDAY_COMPLETED','Finance','Laporan harian sudah siap.',5)
- ) events(m,k,a,b,c) where d=1 or m<>480;
+ ) events(m,k,a,b,c) where d=1 or k not in ('TUTORIAL_TRIGGERED','EMAIL_RECEIVED','CHAT_RECEIVED','SUPPLIER_MESSAGE');
 
 

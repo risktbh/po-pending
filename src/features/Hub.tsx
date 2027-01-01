@@ -42,11 +42,12 @@ export default function Hub() {
         <button
           disabled={ids.length < 2}
           className={step === 5 ? "target" : "gold"}
-          onClick={async () => {
-            if (!(await remote.compare(ids))) return;
-            view(ids);
-            if (ids.length === 3) objective(5);
-          }}
+          onClick={() =>
+            remote.compare(ids, () => {
+              view(ids);
+              if (ids.length === 3) objective(5);
+            })
+          }
         >
           Compare ({ids.length}/3)
         </button>

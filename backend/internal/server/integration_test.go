@@ -66,6 +66,7 @@ func TestIntegration(t *testing.T) {
 		return out["data"]
 	}
 	call("POST", "/auth/register", "{}", 422)
+	call("GET", "/beta", "", 401)
 	call("POST", "/auth/guest", "", 201)
 	old := cookie
 	call("POST", "/auth/refresh", "", 200)
@@ -178,6 +179,16 @@ func TestIntegration(t *testing.T) {
 	require.Len(t, list("/daily-reports?limit=50"), 30)
 	creds := jsonText(M{"email": uuid.NewString() + "@po.example", "password": "example1234", "username": "A" + strings.ReplaceAll(uuid.NewString(), "-", "")[:16]})
 	call("POST", "/auth/upgrade", creds, 200)
+	view := call("GET", "/beta", "", 200).(M)
+	require.NotContains(t, view, "admin")
+	for _, item := range view["scores"].([]any) {
+		score := item.(M)
+		require.Len(t, score, 2)
+		require.Contains(t, score, "band")
+		require.Contains(t, score, "players")
+	}
+	t.Setenv("BETA_ADMIN_ID", call("GET", "/auth/me", "", 200).(M)["id"].(string))
+	require.Contains(t, call("GET", "/beta", "", 200).(M), "admin")
 	call("GET", base+"/bootstrap", "", 200)
 	call("POST", "/auth/logout", "", 204)
 	call("GET", base, "", 401)
@@ -185,4 +196,5 @@ func TestIntegration(t *testing.T) {
 	call("GET", base, "", 200)
 	call("POST", "/auth/register", strings.ReplaceAll(strings.Replace(creds, "@po", "x@po", 1), `"username":"A`, `"username":"B`), 201)
 	call("GET", base, "", 404)
+	require.NotContains(t, call("GET", "/beta", "", 200).(M), "admin")
 }

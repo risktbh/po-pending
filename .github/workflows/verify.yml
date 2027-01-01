@@ -81,6 +81,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Build isolated public beta
+        if: github.ref == 'refs/heads/public-beta'
+        run: docker build -f Dockerfile.beta -t po-beta:check .
       - run: |
           export POSTGRES_PASSWORD="$(openssl rand -hex 32)" JWT_SECRET="$(openssl rand -hex 32)" ORIGINS=https://localhost
           docker compose config -q

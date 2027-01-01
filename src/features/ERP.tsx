@@ -14,6 +14,8 @@ import { useGame, useStore, editGame, objective, notify } from "../game/store";
 import { useSim, live } from "../api/simulation";
 import { scoreOffer } from "../game/scoring";
 import { next, transition } from "../game/requests";
+import { invite } from "../game/stories";
+import { online } from "../api/client";
 const sections = [
   "Overview",
   "Purchase Requests",
@@ -153,9 +155,16 @@ export default function ERP() {
           : "");
   const submit = (s: PurchaseRequest["status"]) => {
     let ok = false;
+    let invitation: string | undefined;
     editGame((g) => {
       ok = transition(g, id, s, vendor);
+      if (ok && !online && (s === "Approved" || s === "Rejected")) {
+        const key = s === "Approved" ? "dispatch" : "revise";
+        if (!g.messages.some((m) => m.key === key && m.topic === r.id))
+          invitation = invite(g, key, g.requests[id]);
+      }
     });
+    if (invitation) notify(invitation, "OfficeChat", "Chat");
     notify(
       ok ? r.id + " → " + s : "Budget tidak cukup.",
       "ProcureERP",

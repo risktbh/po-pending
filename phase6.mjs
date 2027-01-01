@@ -38,7 +38,10 @@ const shot = async (name) => {
   };
   await p.screenshot({
     path:
-      (labels[name] || /^\d\d-/.test(name) ? "docs/screenshots/" : "screens/") +
+      (process.env.PO_TEST_SHOTS ||
+        (labels[name] || /^\d\d-/.test(name)
+          ? "docs/screenshots/"
+          : "screens/")) +
       (labels[name] || name) +
       ".png",
   });
@@ -108,6 +111,20 @@ try {
   await shot("office");
   await go("Dimas");
   await dialog();
+  if (process.env.PO_NPC_FLOW === "yes") {
+    const talk = p.locator(".world article");
+    await talk.getByRole("button", { name: /dua alarm/ }).click();
+    await talk.getByText(/alarm pertama/).waitFor();
+    await talk.getByRole("button", { name: /semua email/ }).click();
+    await talk.getByRole("button", { name: /semuanya tetap mendesak/ }).click();
+    await talk.getByText(/waktu kirimnya paling mepet/).waitFor();
+    await talk.getByRole("button", { name: /grup Procurement/ }).click();
+    await talk
+      .getByText(/Sudah saya teruskan/)
+      .first()
+      .waitFor();
+    console.log("Dimas personal story, follow-up and group referral passed");
+  }
   await click("Siap, Mas Dimas");
   await go("Meja saya");
   await click("Skip tutorial");
@@ -123,10 +140,8 @@ try {
   if (golden) {
     await click("Negotiate · Q-0-1");
     await click("Start negotiation");
-    await p
-      .getByPlaceholder("Bisa Rp11 juta per unit?")
-      .fill("Rp11 juta per unit");
-    await click("Review message");
+    await p.getByLabel("Unit offer").selectOption("11000000");
+    await click("Preview");
     await click("Send offer");
     await p
       .getByText("Accept terms", { exact: true })

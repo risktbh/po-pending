@@ -23,7 +23,7 @@ func (r Repo) dashboard(t game.Clock) M {
 	integrity := r.count("select integrity from players where game_save_id=?", r.save)
 	return M{"profile": p, "badgeXP": career.XP("badge"), "expenses": sim.Config("MONTHLY_EXPENSES", 1600000, 0, 10000000), "final": r.many("select detail->'score' as score from career_records where game_save_id=? and kind='ending' order by day desc limit 1", r.save), "title": career.Title(p.Tier, p.Path), "limit": career.Limit(p.Mode), "floor": career.Threshold(p.Level, p.Mode), "next": career.Threshold(p.Level+1, p.Mode), "jobs": career.Jobs, "skills": career.Skills, "badges": career.Badges, "items": career.Items, "projects": career.Projects, "missions": r.missions(t), "score": s, "checks": r.checks(s, integrity),
 		"reviews": r.many("select id,report from performance_reviews where game_save_id=? order by day desc,case period when 'Monthly' then 1 when 'Weekly' then 2 else 3 end limit 32", r.save),
-		"history": r.many("select * from career_records where game_save_id=? order by created_at desc limit 80", r.save),
+		"history": r.many("select * from career_records where game_save_id=? and kind not in ('dialogue','initiative','storyDecision') order by created_at desc limit 80", r.save),
 		"income":  r.many("select * from personal_transactions where game_save_id=? order by created_at desc limit 50", r.save),
 		"ledger":  r.many("select * from player_xp_ledger where game_save_id=? order by created_at desc limit 30", r.save),
 		"team":    r.team(t), "portfolio": r.portfolio()}

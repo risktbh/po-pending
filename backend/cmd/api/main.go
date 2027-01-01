@@ -15,21 +15,36 @@ import (
 
 func main() {
 	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, nil)))
-	db := server.Connect(os.Getenv("DATABASE_URL"))
+	dsn := os.Getenv("DATABASE_URL")
+	origin := os.Getenv("ORIGINS")
+	prod := os.Getenv("APP_ENV") == "production"
+	if os.Getenv("RENDER") == "true" {
+		if !prod || !isBetaDB(dsn) {
+			panic("Expected production Neon po_beta database with verified TLS")
+		}
+		origin = os.Getenv("RENDER_EXTERNAL_URL")
+	}
+	db := server.Connect(dsn)
 	secret := os.Getenv("JWT_SECRET")
 	if len(secret) < 32 {
 		panic("Set JWT_SECRET to at least 32 bytes")
 	}
-	if os.Getenv("APP_ENV") == "production" {
-		for _, origin := range strings.Split(os.Getenv("ORIGINS"), ",") {
+	if prod {
+		for _, origin := range strings.Split(origin, ",") {
 			u, err := url.Parse(strings.TrimSpace(origin))
 			if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.Path != "" || u.RawQuery != "" || u.Fragment != "" {
 				panic("Set ORIGINS to explicit HTTPS origins")
 			}
 		}
 	}
-	api := server.New(db, secret, os.Getenv("ORIGINS"), os.Getenv("APP_ENV") == "production")
+	var api http.Handler = server.New(db, secret, origin, prod)
+	if dir := os.Getenv("WEB_ROOT"); dir != "" {
+		api = website(api, dir)
+	}
 	addr := os.Getenv("LISTEN")
+	if port := os.Getenv("PORT"); port != "" {
+		addr = "0.0.0.0:" + port
+	}
 	if addr == "" {
 		addr = "127.0.0.1:8080"
 	}

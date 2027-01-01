@@ -1,5 +1,6 @@
 import type { GameState, Notification } from "./model";
 import { clock, key, date } from "./data";
+import { initiate } from "./stories";
 const schedule: [number, Notification["type"], Notification["app"], string][] =
   [
     [485, "Email", "MailBox", "Cek email dari tim IT, ya."],
@@ -30,6 +31,7 @@ export function advance(g: GameState, speed: number) {
   g.minute = Math.min(1020, before + speed);
   const alerts: Notification[] = [];
   for (const [minute, type, app, body] of schedule) {
+    if (g.day > 1 && (type === "Chat" || type === "Email")) continue;
     const id = g.day + "-" + minute;
     if (minute <= before || minute > g.minute || g.fired.includes(id)) continue;
     g.fired.push(id);
@@ -58,6 +60,21 @@ export function advance(g: GameState, speed: number) {
       time: event.at,
       read: false,
     });
+  }
+  for (const minute of [555, 720]) {
+    const id = "npc-" + g.day + "-" + minute;
+    if (minute <= before || minute > g.minute || g.fired.includes(id)) continue;
+    g.fired.push(id);
+    const invitation = initiate(g, minute);
+    if (invitation)
+      alerts.push({
+        id,
+        type: "Chat",
+        app: "OfficeChat",
+        body: invitation,
+        time: clock(minute),
+        read: false,
+      });
   }
   return alerts;
 }

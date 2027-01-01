@@ -46,6 +46,48 @@ export function Account() {
     </button>
   );
 }
+type BetaStats = {
+  scores: { band: number; players: number }[];
+  badges: number;
+  admin?: { accounts: number; saves: number; errors: number };
+};
+function BetaBoard() {
+  const [stats, setStats] = useState<BetaStats>();
+  const [status, report] = useState("");
+  async function load() {
+    report("Loading…");
+    try {
+      const { data } = await http.get<{ data: BetaStats }>("beta");
+      setStats(data.data);
+      report("");
+    } catch {
+      report("Leaderboard unavailable. Try again.");
+    }
+  }
+  return (
+    <details onToggle={(e) => { if (e.currentTarget.open) void load(); }}>
+      <summary>Public Beta · Leaderboard & achievements</summary>
+      <div className="stack">
+        {status && <span role="status">{status}</span>}
+        {stats && <>
+          <b>Your achievements across saves · {stats.badges}</b>
+          <small>Top XP groups · Best non-imported career per account</small>
+          {!stats.scores.length && <span>No scores yet.</span>}
+          {stats.scores.map(({band, players}, i) => (
+            <div className="row" key={band}>
+              <b>#{i+1}</b> {band}–{band+99} XP · {players} {players === 1 ? "player" : "players"}
+            </div>
+          ))}
+          {stats.admin && <div>
+            <b>Admin · Server status</b>
+            <p>{stats.admin.accounts} accounts · {stats.admin.saves} saves · {stats.admin.errors} server errors since startup</p>
+          </div>}
+        </>}
+        <button onClick={load} disabled={status === "Loading…"}>Refresh stats</button>
+      </div>
+    </details>
+  );
+}
 function SlotRow({ slot, num }: { slot?: Slot; num: number }) {
   const [name, set] = useState(slot?.save_name ?? "");
   const [details, display] = useState<{
@@ -227,6 +269,7 @@ export function CloudDialogs() {
                     Logout
                   </button>
                 </div>
+                {import.meta.env.VITE_PUBLIC_BETA === "true" && <BetaBoard />}
                 {[1, 2, 3].map((num) => {
                   const slot = slots.find((v) => v.slot_number === num);
                   return (

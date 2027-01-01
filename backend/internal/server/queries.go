@@ -88,7 +88,7 @@ func (r Repo) read(c *C, op string, t game.Clock) Result {
 		q = `select m.*,p.code pr,coalesce((select json_agg(a.name) from email_attachments a where a.email_id=m.id),'[]') attachments from emails m left join purchase_requests p on m.purchase_request_id=p.id where m.game_save_id=?`
 		order = "code"
 	case "/messages", "/conversations/:id/messages":
-		q = "select m.*,c.code contact from chat_messages m join chat_conversations c on c.id=m.conversation_id where m.game_save_id=?"
+		q = "select m.*,c.code contact,d.detail->>'key' dialogue_key,d.detail->>'pr' topic from chat_messages m join chat_conversations c on c.id=m.conversation_id left join career_records d on d.game_save_id=m.game_save_id and d.kind='dialogue' and d.entity=m.id::text where m.game_save_id=?"
 		order = "sequence"
 		desc = "desc"
 		if id != "" {

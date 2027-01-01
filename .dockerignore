@@ -3,6 +3,7 @@ dist
 localtools
 screens
 backend
+!backend/internal/server/choices.json
 .git
 .env*
 *.log

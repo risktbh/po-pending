@@ -70,7 +70,28 @@ func (r Repo) score(from int) career.Score {
 		ms[i].Raw = float64(sums[i]) * 100 / float64(max(1, weights[i]))
 	}
 	ms[7].Raw = min(ms[7].Raw, float64(integrity))
-	return career.Evaluate(ms, ms[0].Samples, sums[0], open)
+	decisions := r.many("select detail->>'pr' pr,(detail->>'score')::int points from career_records where game_save_id=? and kind='teamDecision' and day between ? and ? order by day", r.save, from, day)
+	net := 0
+	for _, d := range decisions {
+		net += num(d, "points")
+	}
+	// Keep the delivery sample count and promotion evidence tied to actual work.
+	before := ms[6].Raw
+	if len(decisions) > 0 && ms[6].Samples > 0 {
+		ms[6].Raw = min(100., max(0., before+float64(max(-10, min(10, net*3)))))
+		ms[6].Explanation += " · Koordinasi lintas tim (maks. ±10 poin)"
+		for _, d := range decisions {
+			ms[6].Sources = append(ms[6].Sources, fmt.Sprintf("%s · koordinasi %+d", d["pr"], num(d, "points")))
+		}
+	}
+	s := career.Evaluate(ms, ms[0].Samples, sums[0], open)
+	if len(decisions) > 0 {
+		s.Feedback += fmt.Sprintf(" Koordinasi tim: %d keputusan, dampak kepuasan internal %+.1f.", len(decisions), ms[6].Raw-before)
+		if ms[6].Samples == 0 {
+			s.Feedback += " Dampak dihitung saat ada penerimaan dalam periode ini."
+		}
+	}
+	return s
 }
 func (r Repo) checks(s career.Score, integrity int) []career.Check {
 	p := r.c

@@ -20,8 +20,10 @@
     "test:phase6": "node phase6.mjs",
     "test:world-memory": "node world-memory.mjs",
     "test:phase5": "node phase5.mjs",
+    "test:month": "node scripts/test-month.mjs",
     "test:phase4": "node phase4.mjs",
     "test:browser": "node mock-browser.mjs",
+    "test:dialogue": "node scripts/dialogue-browser.mjs",
     "test:api": "node api-flow.mjs && node account-flow.mjs",
     "pretest": "node world-assets.mjs --check"
   },

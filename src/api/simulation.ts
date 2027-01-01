@@ -92,6 +92,8 @@ export type Simulation = {
       Weather: string;
       Track: string;
       Last: string;
+      Conversations?: Record<string, string>;
+      Personal?: Record<string, { Stage: number; Day: number }>;
       Activity: string;
       Day: number;
       Facing: number;

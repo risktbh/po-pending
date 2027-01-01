@@ -29,7 +29,7 @@ interface State {
   screen: "menu" | "boot" | "desktop";
   modal: string;
   confirm?: { message: string; action: () => void };
-  route: Partial<Record<AppId, { id: number }>>;
+  route: Partial<Record<AppId, { id: number; request?: string }>>;
   toasts: string[];
   error: string;
 }
@@ -44,7 +44,8 @@ function load(): State {
     error: "",
   };
   try {
-    if (online || globalThis.location?.pathname.startsWith("/demo")) return state;
+    if (online || globalThis.location?.pathname.startsWith("/demo"))
+      return state;
     state.game = repository(localStorage).load();
     const s = JSON.parse(localStorage.getItem("po-settings") ?? "null");
     if (
@@ -103,12 +104,12 @@ export function objective(n: number) {
     if (n === g.step) g.step++;
   });
 }
-export function openApp(app: AppId, id?: number) {
+export function openApp(app: AppId, id?: number, request?: string) {
   edit((s) => {
     const g = s.game!;
     launch(g.windows, app, area());
     g.recent = [app, ...g.recent.filter((a) => a !== app)].slice(0, 4);
-    if (id !== undefined) s.route[app] = { id };
+    if (id !== undefined) s.route[app] = { id, request };
     else delete s.route[app];
     if (
       ["MailBox", "", "ProcureERP", "", "SupplierHub", "", "OfficeChat"][
@@ -193,7 +194,11 @@ export function save(manual = false) {
   }
 }
 useStore.subscribe((s, prev) => {
-  if (!online && !globalThis.location?.pathname.startsWith("/demo") && s.settings !== prev.settings)
+  if (
+    !online &&
+    !globalThis.location?.pathname.startsWith("/demo") &&
+    s.settings !== prev.settings
+  )
     try {
       localStorage.setItem("po-settings", JSON.stringify(s.settings));
     } catch {
